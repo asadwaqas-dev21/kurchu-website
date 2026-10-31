@@ -20,6 +20,22 @@ type Props = {
   lang?: string;
 };
 
+/**
+ * Decorative backdrop for inner-page heroes: drifting aurora light, a dot grid and a perspective
+ * floor that echoes the homepage stage. CSS only (transforms), paused under reduced motion.
+ */
+export function PageHeroFx() {
+  return (
+    <div className="hero-bg ph-fx" aria-hidden="true">
+      <span className="ph-aurora a1"></span>
+      <span className="ph-aurora a2"></span>
+      <span className="ph-aurora a3"></span>
+      <span className="ph-dots"></span>
+      <span className="ph-floor"></span>
+    </div>
+  );
+}
+
 /** Top-of-page hero for the inner pages — the page's only <h1>. */
 export function PageHero({ path, eyebrow, lines, lede, meta, cta, secondary, pageType, lang }: Props) {
   const trail = breadcrumbTrail(path);
@@ -29,7 +45,7 @@ export function PageHero({ path, eyebrow, lines, lede, meta, cta, secondary, pag
     <section className="ph" aria-labelledby="page-title">
       <JsonLd data={breadcrumbJsonLd(path)} />
       <JsonLd data={webPageJsonLd({ path, name: trail.at(-1)?.name ?? "", type: pageType, lang, dateModified: updated })} />
-      <div className="hero-bg" aria-hidden="true"></div>
+      <PageHeroFx />
       <div className="wrap">
         <nav className="ph-crumb hero-fade" aria-label="Breadcrumb">
           {trail.map((crumb, i) =>
@@ -72,9 +88,9 @@ export function PageHero({ path, eyebrow, lines, lede, meta, cta, secondary, pag
               ))}
             </h1>
           </div>
-          <div className="ph-side">
-            <p className="lede hero-fade d2">{lede}</p>
-            <div className="hero-ctas hero-fade d3">
+          <div className="ph-side ph-card hero-fade d2">
+            <p className="lede">{lede}</p>
+            <div className="hero-ctas">
               <a href="/contact" className="btn btn-primary" data-magnetic="" {...inquiry(cta.preset)}>
                 {cta.label} <Arr />
               </a>

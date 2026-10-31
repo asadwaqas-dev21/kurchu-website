@@ -1794,3 +1794,47 @@ body:has(.kp){background:#09090A}
 .kp .team-card img{flex:none;width:120px;height:120px;border-radius:50%;object-fit:cover}
 .kp .team-card h3{font:500 24px/1.15 var(--f-display);letter-spacing:-.02em}
 .kp .team-card p{margin:4px 0 12px;color:var(--text-2)}
+
+/* Office address (footer and /contact): same name, address and phone on every page for local search. */
+.kp address{font-style:normal}
+.kp .foot-addr{margin-top:14px;max-width:34ch;font-size:14px;line-height:1.55;color:var(--text-3)}
+.kp .foot-addr a{transition:color .3s var(--ease)}
+.kp .foot-addr a:hover{color:var(--text)}
+
+/* =========================================================
+   INNER-PAGE HERO (PageHero): aurora light, dot grid, perspective floor,
+   gradient headline, glass card and chip-style highlights.
+   ========================================================= */
+.kp .ph-fx{overflow:hidden}
+.kp .ph-fx::before,.kp .ph-fx::after{content:none}
+.kp .ph-aurora{position:absolute;border-radius:50%;pointer-events:none;will-change:transform;animation:phDrift 18s ease-in-out infinite alternate}
+.kp .ph-aurora.a1{width:min(70vw,900px);aspect-ratio:1;right:-14%;top:-38%;background:radial-gradient(closest-side,rgba(126,166,255,.24),rgba(126,166,255,.07) 58%,transparent)}
+.kp .ph-aurora.a2{width:min(48vw,640px);aspect-ratio:1;right:24%;top:4%;background:radial-gradient(closest-side,rgba(167,139,250,.15),transparent 72%);animation-duration:24s;animation-delay:-6s}
+.kp .ph-aurora.a3{width:min(44vw,580px);aspect-ratio:1;left:-16%;bottom:-34%;background:radial-gradient(closest-side,rgba(94,234,212,.08),transparent 72%);animation-duration:30s;animation-delay:-12s}
+@keyframes phDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-7%,9%,0) scale(1.14)}}
+.kp .ph-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1.5px);background-size:28px 28px;-webkit-mask-image:radial-gradient(55% 65% at 72% 32%,#000,transparent 78%);mask-image:radial-gradient(55% 65% at 72% 32%,#000,transparent 78%)}
+.kp .ph-floor{position:absolute;left:-25%;right:-25%;bottom:-2px;height:52%;background-image:linear-gradient(rgba(126,166,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(126,166,255,.16) 1px,transparent 1px);background-size:72px 72px;transform:perspective(560px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 80%);mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 80%);opacity:.6}
+
+/* Eyebrow chip with a gradient border and soft glow */
+.kp .ph .pill-tag{border:1px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,rgba(126,166,255,.6),rgba(167,139,250,.35) 55%,rgba(255,255,255,.08)) border-box;color:var(--text);box-shadow:0 0 28px -8px rgba(126,166,255,.45)}
+
+/* Headline: soft vertical gradient on the text, accent gradient on the italic line */
+/* Extra bottom padding so the clipped gradient also covers descenders (g, p, y) under the tight line-height. */
+.kp .ph .h1 .ln{padding-bottom:.18em;margin-bottom:-.18em}
+.kp .ph .h1 .ln>span{padding-bottom:.18em;margin-bottom:-.18em;background:linear-gradient(180deg,#fff 30%,rgba(243,240,234,.86));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kp .ph .h1 em{padding-right:.14em;margin-right:-.1em;background:linear-gradient(95deg,var(--accent-2) 0%,#C4B5FD 55%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Lede and CTAs in a glass card with a lit gradient edge */
+.kp .ph-card{position:relative;gap:28px;padding:clamp(24px,2.6vw,36px);border-radius:var(--r-xl);border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);box-shadow:0 40px 90px -45px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.06)}
+.kp .ph-card::before{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;background:linear-gradient(140deg,rgba(126,166,255,.65),rgba(167,139,250,.25) 35%,transparent 62%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.kp .ph-card .lede{color:#C4C5CA}
+
+/* Highlights as chips instead of a bordered row */
+.kp .ph-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(40px,5vw,72px);padding:0;border-top:0}
+.kp .ph-meta div{padding:8px 16px 8px 8px;border-radius:999px;border:1px solid var(--line-2);background:rgba(18,18,21,.7);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--text)}
+.kp .ph-meta svg{width:24px;height:24px;padding:5px;border-radius:50%;background:var(--accent-soft);stroke-width:2.4}
+@media (max-width:640px){
+  .kp .ph-card{padding:22px}
+  .kp .ph-meta{gap:8px}
+  .kp .ph-floor{height:34%}
+}

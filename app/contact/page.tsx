@@ -101,8 +101,14 @@ export default function ContactPage() {
                 </li>
               ))}
               <li>
-                <span className="label">Studio</span>
+                <span className="label">Office</span>
                 <span className="ct-value">{siteConfig.location}</span>
+                <address className="ct-note">
+                  {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.country}
+                </address>
+                <a className="tlink ct-note" href={siteConfig.address.mapsUrl} target="_blank" rel="noopener">
+                  Open in Google Maps ↗
+                </a>
                 <span className="ct-note">Serving the UK, USA, Canada and UAE.</span>
               </li>
             </ul>

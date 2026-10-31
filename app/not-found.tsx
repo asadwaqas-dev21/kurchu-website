@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageHeroFx } from "@/app/premium-app-development/components/PageHero";
 import { PremiumShell } from "@/app/premium-app-development/components/PremiumShell";
 import { Arr } from "@/app/premium-app-development/components/ui";
 
@@ -22,7 +23,7 @@ export default function NotFound() {
   return (
     <PremiumShell>
       <section className="ph" aria-labelledby="page-title">
-        <div className="hero-bg" aria-hidden="true"></div>
+        <PageHeroFx />
         <div className="wrap">
           <div className="ph-grid">
             <div>
@@ -44,8 +45,8 @@ export default function NotFound() {
                 </span>
               </h1>
             </div>
-            <div className="ph-side">
-              <p className="lede hero-fade d2">
+            <div className="ph-side ph-card hero-fade d2">
+              <p className="lede">
                 The link may be old or mistyped. Try one of these instead:{" "}
                 {links.map((link, i) => (
                   <span key={link.href}>
@@ -56,7 +57,7 @@ export default function NotFound() {
                   </span>
                 ))}
               </p>
-              <div className="hero-ctas hero-fade d3">
+              <div className="hero-ctas">
                 <Link className="btn btn-primary" href="/">
                   Back to home <Arr />
                 </Link>

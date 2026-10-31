@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { siteConfig } from "@/app/lib/site-config";
 import { email, footerColumns } from "../data";
 import { Arr, ExternalArrow, LogoMark, inquiry } from "./ui";
 
@@ -18,6 +19,11 @@ export function Footer({ stickyCta = true }: { stickyCta?: boolean }) {
               <a className="tlink" href={`mailto:${email}`}>
                 {email} <ExternalArrow />
               </a>
+              <address className="foot-addr">
+                <a href={siteConfig.address.mapsUrl} target="_blank" rel="noopener">
+                  {siteConfig.address.street}, {siteConfig.address.city}, {siteConfig.address.country}
+                </a>
+              </address>
             </div>
             {footerColumns.map((column) => (
               <div className="foot-col" key={column.title}>

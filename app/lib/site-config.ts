@@ -9,6 +9,18 @@ export const siteConfig = {
   tagline: "Mobile apps, designed and engineered to be kept.",
   url: "https://www.kurchu.com", // production origin (kurchu.com redirects here)
   location: "Lahore, Pakistan",
+  /** Office address: shown in the footer and on /contact, and the Organization's PostalAddress. */
+  address: {
+    street: "Plot 111, Block A1, PIA Employees Housing Society, Johar Town",
+    city: "Lahore",
+    region: "Punjab",
+    countryCode: "PK",
+    country: "Pakistan",
+    /** The office pin on the Google Business Profile. */
+    geo: { latitude: 31.4476958, longitude: 74.2820224 },
+    /** Google Business Profile, as a stable place (CID) link rather than a tracked share URL. */
+    mapsUrl: "https://maps.google.com/?cid=2142070379562874442",
+  },
 
   /** Replace with genuine contact info */
   contact: {

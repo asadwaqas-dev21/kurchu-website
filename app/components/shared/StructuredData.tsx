@@ -12,7 +12,8 @@ import JsonLd from "./JsonLd";
 
 export default function StructuredData() {
   // Placeholder links ("#") would be invalid sameAs values, so only real URLs are listed.
-  const sameAs = Object.values(siteConfig.social).filter((href) => href.startsWith("http"));
+  // The Google Business Profile is listed too, so Google ties this site to the Maps listing.
+  const sameAs = [...Object.values(siteConfig.social).filter((href) => href.startsWith("http")), siteConfig.address.mapsUrl];
   const people = (Object.keys(siteConfig.authors) as AuthorId[]).map(personFor);
 
   const graph = {
@@ -32,9 +33,13 @@ export default function StructuredData() {
         telephone: siteConfig.contact.phone,
         address: {
           "@type": "PostalAddress",
-          addressLocality: "Lahore",
-          addressCountry: "PK",
+          streetAddress: siteConfig.address.street,
+          addressLocality: siteConfig.address.city,
+          addressRegion: siteConfig.address.region,
+          addressCountry: siteConfig.address.countryCode,
         },
+        geo: { "@type": "GeoCoordinates", ...siteConfig.address.geo },
+        hasMap: siteConfig.address.mapsUrl,
         areaServed: marketsAreaServed(),
         contactPoint: {
           "@type": "ContactPoint",
