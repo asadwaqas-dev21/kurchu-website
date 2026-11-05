@@ -42,3 +42,8 @@ next-env.d.ts
 
 # keyword research exports (kept local, never committed)
 *.xlsx
+
+# Installers and binaries never belong in public/: everything there is served at kurchu.com/...
+*.exe
+*.msi
+*.dmg

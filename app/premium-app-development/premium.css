@@ -497,17 +497,18 @@ html:has(.kp){-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavio
 /* Hero entrance runs on first paint (no JavaScript needed), so the heading is visible to crawlers
    and slow devices straight away and LCP is not held back by hydration. */
 @keyframes lnUp{from{transform:translate3d(0,108%,0)}to{transform:none}}
-@keyframes heroIn{from{opacity:0;transform:translate3d(0,16px,0)}to{opacity:1;transform:none}}
-.kp .h1 .ln>span{display:block;animation:lnUp 1s var(--ease) both}
-.kp .h1 .ln:nth-child(2)>span{animation-delay:.06s}
-.kp .h1 .ln:nth-child(3)>span{animation-delay:.12s}
-.kp .h1 .ln:nth-child(4)>span{animation-delay:.18s}
+/* Transform only: hero text is visible from the first paint, so LCP is not held back by the fade. */
+@keyframes heroIn{from{transform:translate3d(0,12px,0)}to{transform:none}}
+.kp .h1 .ln>span{display:block;animation:lnUp .65s var(--ease) both}
+.kp .h1 .ln:nth-child(2)>span{animation-delay:.04s}
+.kp .h1 .ln:nth-child(3)>span{animation-delay:.08s}
+.kp .h1 .ln:nth-child(4)>span{animation-delay:.12s}
 .kp .h1 em{color:var(--accent-2);padding-right:.04em}
 .kp .hero-sub{max-width:47ch}
 .kp .hero-ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:40px}
-.kp .hero-fade{animation:heroIn .9s var(--ease) .25s both}
-.kp .hero-fade.d2{animation-delay:.35s}
-.kp .hero-fade.d3{animation-delay:.45s}
+.kp .hero-fade{animation:heroIn .6s var(--ease) .05s both}
+.kp .hero-fade.d2{animation-delay:.1s}
+.kp .hero-fade.d3{animation-delay:.15s}
 .kp .hero-stage{position:relative;height:clamp(540px,76vh,780px);perspective:2000px;perspective-origin:50% 42%}
 .kp .stage-glow{position:absolute;left:52%;top:50%;width:min(720px,110%);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(126,166,255,.2),rgba(126,166,255,.06) 55%,transparent 72%);pointer-events:none}
 .kp .stage-floor{position:absolute;left:4%;right:-6%;bottom:2%;height:120px;background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.75),transparent 70%);pointer-events:none}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { appIdeaPath, getAppIdea } from "@/app/lib/app-ideas";
 import { getPost } from "@/app/lib/blog";
 import { cityPath, citiesIn, type City } from "@/app/lib/cities";
 import { regionPath, regionPhrase, regions, type Region } from "@/app/lib/regions";
@@ -173,7 +174,7 @@ export function Guides({ slugs, place }: { slugs: string[]; place: string }) {
   );
 }
 
-/** App types typical for a city's sectors. */
+/** App types typical for a city's sectors; cards with a matching App Ideas plan link to it. */
 export function CityApps({ city }: { city: City }) {
   return (
     <section className="section mkt" id="city-apps" aria-labelledby="city-apps-title" style={{ paddingTop: 0 }}>
@@ -188,15 +189,28 @@ export function CityApps({ city }: { city: City }) {
           }
         />
         <ul className={`mkt-grid n${city.appIdeas.length}`}>
-          {city.appIdeas.map((idea, i) => (
-            <li key={idea.title} {...rv(i ? `${(i * 0.06).toFixed(2)}s` : undefined)}>
-              <div className="mkt-card">
+          {city.appIdeas.map((idea, i) => {
+            const plan = idea.plan ? getAppIdea(idea.plan) : undefined;
+            const body = (
+              <>
                 <span className="mkt-code mono">{String(i + 1).padStart(2, "0")}</span>
                 <h3>{idea.title}</h3>
                 <p>{idea.desc}</p>
-              </div>
-            </li>
-          ))}
+                {plan && <Go>{plan.name}: features &amp; cost</Go>}
+              </>
+            );
+            return (
+              <li key={idea.title} {...rv(i ? `${(i * 0.06).toFixed(2)}s` : undefined)}>
+                {plan ? (
+                  <Link href={appIdeaPath(plan)} className="mkt-card">
+                    {body}
+                  </Link>
+                ) : (
+                  <div className="mkt-card">{body}</div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </section>

@@ -27,8 +27,9 @@ export type City = {
   context: string;
   /** Answer-first summary: a self-contained paragraph answer engines can quote. */
   answer: string;
-  /** App types typical for the city's sectors — unique, long-tail content per page. */
-  appIdeas: Array<{ title: string; desc: string }>;
+  /** App types typical for the city's sectors (unique, long-tail content per page). `plan` is the slug of the
+   *  matching App Ideas page; the card links to it. */
+  appIdeas: Array<{ title: string; desc: string; plan?: string }>;
   sectors: string[];
   rules: string[];
   integrations: string[];
@@ -76,8 +77,8 @@ export const cities: City[] = [
       "Kurchu Software Solutions builds iOS, Android and Flutter apps for London businesses from Lahore, Pakistan, four to five hours ahead of the UK. Most London products are fintech, retail or professional-services apps, so UK GDPR, FCA Consumer Duty and Open Banking are planned in from the first sprint, proposals are priced in GBP, and the client owns every line of code.",
     appIdeas: [
       { title: "Open Banking money app", desc: "Account aggregation, budgeting and account-to-account payments through an FCA-authorised provider, with strong customer authentication built in." },
-      { title: "Restaurant ordering and loyalty", desc: "Order-ahead, table booking and points for multi-site hospitality groups, with Apple Pay checkout in a couple of taps." },
-      { title: "Tenant and lettings app", desc: "Viewings, maintenance requests with photos, rent reminders and documents in one place for agents and their tenants." },
+      { title: "Restaurant ordering and loyalty", plan: "food-delivery-app", desc: "Order-ahead, table booking and points for multi-site hospitality groups, with Apple Pay checkout in a couple of taps." },
+      { title: "Tenant and lettings app", plan: "real-estate-app", desc: "Viewings, maintenance requests with photos, rent reminders and documents in one place for agents and their tenants." },
     ],
     sectors: ["Fintech, banking and insurtech", "Retail, e-commerce and hospitality", "Property and proptech", "Professional and B2B services"],
     rules: [
@@ -130,7 +131,7 @@ export const cities: City[] = [
     answer:
       "Kurchu Software Solutions designs and builds mobile apps for Manchester startups, online retailers, service businesses, media companies and health-tech teams, working remotely from Lahore, Pakistan. Apps connect to the commerce and content systems you already run, such as Shopify, are built to UK GDPR and PECR, and ship with buy-now-pay-later and courier tracking where customers expect them.",
     appIdeas: [
-      { title: "Fashion drop and wishlist app", desc: "Early access to drops, size-aware wishlists and push alerts when stock returns, synced with your Shopify catalogue." },
+      { title: "Fashion drop and wishlist app", plan: "ecommerce-app", desc: "Early access to drops, size-aware wishlists and push alerts when stock returns, synced with your Shopify catalogue." },
       { title: "Subscription content app", desc: "Video, audio or articles behind an in-app subscription, with offline downloads and App Store and Google Play billing." },
       { title: "Patient self-management app", desc: "Symptom diaries, appointment reminders and secure messaging, built to the areas NHS organisations assess under DTAC." },
       { title: "Startup MVP", desc: "A focused first release for a Manchester founder — one core journey on iOS and Android, analytics from day one, ready to show investors." },
@@ -201,7 +202,7 @@ export const cities: City[] = [
       { title: "Field-service job app", desc: "Job sheets, checklists, photos and customer signatures that work without signal and sync back to the office automatically." },
       { title: "Warehouse and stock app", desc: "Barcode and QR scanning for goods-in, picking and stock counts on ordinary phones or rugged scanners." },
       { title: "Apprentice training app", desc: "Course modules, sign-offs and evidence uploads for apprentices and assessors, with progress dashboards for managers." },
-      { title: "Local services booking app", desc: "Online booking, deposits, reminders and staff schedules for cleaning companies, salons and trades across the West Midlands." },
+      { title: "Local services booking app", plan: "cleaning-service-app", desc: "Online booking, deposits, reminders and staff schedules for cleaning companies, salons and trades across the West Midlands." },
     ],
     sectors: ["Manufacturing and automotive supply chain", "Professional and financial services", "Logistics, construction and field service", "Education and training"],
     rules: [
@@ -328,8 +329,8 @@ export const cities: City[] = [
       "Kurchu Software Solutions builds iOS, Android and Flutter apps for New York startups and companies, working remotely from Lahore, Pakistan, nine to ten hours ahead of Eastern time. New York products are often fintech, media or retail, so apps are built with the SHIELD Act, NYDFS cybersecurity rules and WCAG 2.2 AA accessibility in mind, priced in USD.",
     appIdeas: [
       { title: "Investing and wealth app", desc: "Portfolio views, transfers through Plaid and ACH, and disclosures written to be read, for brokerages and advisers." },
-      { title: "Direct-to-consumer shopping app", desc: "Product drops, Apple Pay checkout and personalised recommendations for New York fashion and beauty brands." },
-      { title: "Residential building app", desc: "Amenity booking, package alerts, guest passes and maintenance requests for property managers and residents." },
+      { title: "Direct-to-consumer shopping app", plan: "ecommerce-app", desc: "Product drops, Apple Pay checkout and personalised recommendations for New York fashion and beauty brands." },
+      { title: "Residential building app", plan: "real-estate-app", desc: "Amenity booking, package alerts, guest passes and maintenance requests for property managers and residents." },
     ],
     sectors: ["Fintech, banking and insurance", "Media and publishing", "Retail, fashion and direct-to-consumer brands", "Real estate and proptech"],
     rules: [
@@ -383,8 +384,8 @@ export const cities: City[] = [
       `Kurchu Software Solutions builds MVPs and AI-powered mobile apps for San Francisco and Bay Area startups, working remotely from Lahore, Pakistan, twelve to thirteen hours ahead of Pacific time — so work moves forward overnight. Apps are built to CCPA / CPRA and CalOPPA, typically reach the stores in ${MVP_WEEKS}, and all code belongs to the founders.`,
     appIdeas: [
       { title: "AI assistant MVP", desc: "A chat or voice assistant grounded in your own content, with cost caps, fallbacks and evaluation tests from the first release." },
-      { title: "Two-sided marketplace MVP", desc: "Listings, search, booking and payouts with Stripe Connect, scoped to prove one core metric before your raise." },
-      { title: "Digital health app", desc: "Symptom tracking, care plans and clinician messaging on HIPAA-aware architecture with a signed BAA from the host." },
+      { title: "Two-sided marketplace MVP", plan: "buy-sell-marketplace-app", desc: "Listings, search, booking and payouts with Stripe Connect, scoped to prove one core metric before your raise." },
+      { title: "Digital health app", plan: "doctor-appointment-app", desc: "Symptom tracking, care plans and clinician messaging on HIPAA-aware architecture with a signed BAA from the host." },
     ],
     sectors: ["AI and SaaS startups", "Consumer and marketplace apps", "Digital health", "Climate and mobility"],
     rules: [
@@ -441,8 +442,8 @@ export const cities: City[] = [
     answer:
       "Kurchu Software Solutions builds iOS and Android apps for Austin startups and Texas businesses, working remotely from Lahore, Pakistan, ten to eleven hours ahead of Central time. Apps are built to the Texas Data Privacy and Security Act and Texas's biometric law (CUBI), use on-device biometrics wherever possible, and are priced in USD.",
     appIdeas: [
-      { title: "Fitness and lifestyle subscription app", desc: "Workouts, habit tracking and community features with App Store and Google Play subscriptions and Apple Health or Health Connect sync." },
-      { title: "Home-services booking app", desc: "Instant quotes, scheduling, live technician tracking and card-on-file payments for cleaning, repair and outdoor services." },
+      { title: "Fitness and lifestyle subscription app", plan: "fitness-coaching-app", desc: "Workouts, habit tracking and community features with App Store and Google Play subscriptions and Apple Health or Health Connect sync." },
+      { title: "Home-services booking app", plan: "cleaning-service-app", desc: "Instant quotes, scheduling, live technician tracking and card-on-file payments for cleaning, repair and outdoor services." },
       { title: "Energy site inspection app", desc: "Offline inspection forms, GPS-tagged photos and defect reports for crews working across rural Texas." },
     ],
     sectors: ["Startups and SaaS", "Consumer and lifestyle apps", "Health tech", "Energy and field services"],
@@ -497,9 +498,9 @@ export const cities: City[] = [
     answer:
       "Kurchu Software Solutions builds logistics, healthcare and financial apps for Chicago companies, working remotely from Lahore, Pakistan. Chicago apps usually plug into enterprise systems — Okta or Microsoft Entra ID sign-in, Salesforce, ERPs, telematics — and are designed around Illinois's BIPA, one of the strictest biometric privacy laws in the US.",
     appIdeas: [
-      { title: "Driver and dispatch app", desc: "Route assignment, proof of delivery with photos and signatures, and live ETAs fed from your telematics platform." },
+      { title: "Driver and dispatch app", plan: "taxi-booking-app", desc: "Route assignment, proof of delivery with photos and signatures, and live ETAs fed from your telematics platform." },
       { title: "Employee app with single sign-on", desc: "Shift schedules, policies, approvals and announcements behind Okta or Microsoft Entra ID, with no extra passwords." },
-      { title: "Multi-location restaurant app", desc: "Ordering, loyalty and catering requests for restaurant groups, connected to your point-of-sale system." },
+      { title: "Multi-location restaurant app", plan: "food-delivery-app", desc: "Ordering, loyalty and catering requests for restaurant groups, connected to your point-of-sale system." },
     ],
     sectors: ["Trading and financial services", "Logistics and transport", "Healthcare and insurance", "Food, hospitality and retail"],
     rules: [
@@ -556,8 +557,8 @@ export const cities: City[] = [
       "Kurchu Software Solutions builds fintech, health and retail apps for Toronto and Ontario businesses, working remotely from Lahore, Pakistan, nine to ten hours ahead of Eastern time. Apps follow PIPEDA, Ontario's PHIPA for health information and the AODA, integrate Interac and Moneris, and can be hosted in Canada — with proposals in CAD.",
     appIdeas: [
       { title: "Fintech onboarding app", desc: "Identity verification, bank-account linking through Flinks or Plaid and e-signature, built for Canadian KYC requirements." },
-      { title: "Clinic booking app", desc: "Appointments, intake forms and reminders for Ontario clinics, with health data hosted in Canada under PHIPA." },
-      { title: "Condo and real estate app", desc: "Listings, viewing requests, amenity booking and building notices for brokerages and condo managers." },
+      { title: "Clinic booking app", plan: "doctor-appointment-app", desc: "Appointments, intake forms and reminders for Ontario clinics, with health data hosted in Canada under PHIPA." },
+      { title: "Condo and real estate app", plan: "real-estate-app", desc: "Listings, viewing requests, amenity booking and building notices for brokerages and condo managers." },
     ],
     sectors: ["Banking and fintech", "AI and SaaS", "Health tech", "Retail and real estate"],
     rules: [
@@ -616,7 +617,7 @@ export const cities: City[] = [
     appIdeas: [
       { title: "Tour and outdoor booking app", desc: "Bookings, waivers and downloadable trail or tour maps that keep working in the mountains with no signal." },
       { title: "Sustainability tracking app", desc: "Carbon, energy or waste tracking for clean-tech companies and their customers, with clear charts and exportable reports." },
-      { title: "Multilingual retail app", desc: "English, Chinese and Punjabi interfaces with matching store listings, push messages and customer support content." },
+      { title: "Multilingual retail app", plan: "ecommerce-app", desc: "English, Chinese and Punjabi interfaces with matching store listings, push messages and customer support content." },
     ],
     sectors: ["Gaming and interactive media", "Clean tech and sustainability", "Tourism and outdoor recreation", "Retail and e-commerce"],
     rules: [
@@ -673,7 +674,7 @@ export const cities: City[] = [
     answer:
       "Kurchu Software Solutions builds French-first, bilingual iOS and Android apps for Montreal and Quebec businesses, working remotely from Lahore, Pakistan. Apps are designed around Quebec's Law 25 and the Charter of the French Language as amended by Bill 96, with privacy-protective defaults, French at least as prominent as English, and Interac and Moneris payments.",
     appIdeas: [
-      { title: "French-first ordering app", desc: "Ordering, loyalty and reservations for Montreal restaurants and cafés, with French as the default language and English one tap away." },
+      { title: "French-first ordering app", plan: "food-delivery-app", desc: "Ordering, loyalty and reservations for Montreal restaurants and cafés, with French as the default language and English one tap away." },
       { title: "AI feature for a SaaS product", desc: "A mobile companion to your SaaS with search, summaries or predictions, built to Law 25's transparency rules for automated decisions." },
       { title: "Quality inspection app", desc: "Checklists, photos and defect tracking for aerospace and manufacturing floors, with offline mode and audit trails." },
     ],
@@ -793,8 +794,8 @@ export const cities: City[] = [
     answer:
       "Kurchu Software Solutions builds Arabic and English iOS, Android and Flutter apps for Dubai businesses, working remotely from Lahore, Pakistan, just one hour ahead of Dubai. Dubai apps are usually real estate, retail, hospitality or fintech, so they are built right-to-left from day one, integrate local gateways and Tabby or Tamara, and follow the UAE PDPL or DIFC rules.",
     appIdeas: [
-      { title: "Off-plan property app", desc: "Unit availability, payment-plan schedules, construction-progress updates and document storage for developers and their buyers." },
-      { title: "E-commerce and delivery app", desc: "Arabic and English catalogue, Tabby or Tamara instalments, Apple Pay and live order tracking." },
+      { title: "Off-plan property app", plan: "real-estate-app", desc: "Unit availability, payment-plan schedules, construction-progress updates and document storage for developers and their buyers." },
+      { title: "E-commerce and delivery app", plan: "grocery-delivery-app", desc: "Arabic and English catalogue, Tabby or Tamara instalments, Apple Pay and live order tracking." },
       { title: "Holiday-home guest app", desc: "Digital check-in, house guides, upsells and messaging for holiday-home operators and boutique hotels." },
     ],
     sectors: ["Real estate and proptech", "Retail, e-commerce and delivery", "Hospitality and tourism", "Fintech and DIFC-registered firms"],
@@ -854,7 +855,7 @@ export const cities: City[] = [
       "Kurchu Software Solutions builds Arabic-first iOS and Android apps for Abu Dhabi companies, startups and health providers, working remotely from Lahore, Pakistan, one hour ahead of the UAE. Apps can use UAE PASS for verified sign-in, are hosted in UAE cloud regions where data must stay in the country, and follow the PDPL or ADGM's Data Protection Regulations.",
     appIdeas: [
       { title: "Verified-identity service app", desc: "UAE PASS sign-in, digital forms, document upload and application tracking for semi-government and regulated services." },
-      { title: "Patient app with UAE hosting", desc: "Appointments, results and messaging for clinics, hosted in the UAE and built to Department of Health – Abu Dhabi standards." },
+      { title: "Patient app with UAE hosting", plan: "doctor-appointment-app", desc: "Appointments, results and messaging for clinics, hosted in the UAE and built to Department of Health – Abu Dhabi standards." },
       { title: "Industrial maintenance app", desc: "Work orders, inspections and parts tracking for energy and industrial sites, with offline mode and audit logs." },
     ],
     sectors: ["Government and semi-government services", "Energy and industry", "Fintech and ADGM-registered firms", "Healthcare"],
@@ -913,9 +914,9 @@ export const cities: City[] = [
     answer:
       "Kurchu Software Solutions builds Arabic and English apps for Sharjah's family businesses, schools and SMEs, working remotely from Lahore, Pakistan, one hour ahead of the UAE. Apps follow the UAE PDPL and consumer protection law, integrate local gateways, Tabby or Tamara and WhatsApp Business, and are scoped to what the business actually needs.",
     appIdeas: [
-      { title: "School parent app", desc: "Timetables, attendance, fee payments and parent–teacher messaging in Arabic and English, with student data hosted in the UAE." },
+      { title: "School parent app", plan: "school-management-app", desc: "Timetables, attendance, fee payments and parent–teacher messaging in Arabic and English, with student data hosted in the UAE." },
       { title: "B2B ordering app for traders", desc: "Price lists, repeat orders, credit limits and delivery tracking for Sharjah trading and distribution companies." },
-      { title: "Home-services booking app", desc: "Bookings, technician assignment and payment for cleaning, AC and maintenance services, with WhatsApp updates." },
+      { title: "Home-services booking app", plan: "cleaning-service-app", desc: "Bookings, technician assignment and payment for cleaning, AC and maintenance services, with WhatsApp updates." },
     ],
     sectors: ["SMEs and family businesses", "Schools, universities and training", "Manufacturing and trading", "Retail and home services"],
     rules: [

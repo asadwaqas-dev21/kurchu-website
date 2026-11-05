@@ -42,14 +42,14 @@ export const siteConfig = {
     "sameer-ahmad": {
       name: "Sameer Ahmad",
       jobTitle: "Founder",
-      /** 400×400 JPG made from public/Founder/sameer ahmad.png. */
+      /** 400×400 JPG, resized from the original photo. */
       image: "/team/sameer-ahmad.jpg",
       linkedin: "https://www.linkedin.com/in/sameer-ahmad-basra",
     },
     "asad-waqas": {
       name: "Asad Waqas",
       jobTitle: "App Developer, Web Developer & SEO Engineer",
-      /** 400×400 JPG made from public/team/asad-waqas.avif. */
+      /** 400×400 JPG, resized from the original photo. */
       image: "/team/asad-waqas.jpg",
       linkedin: "https://www.linkedin.com/in/asad-waqas-software-developer",
     },
