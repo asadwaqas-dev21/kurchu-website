@@ -21,7 +21,7 @@ export const metadata = buildMetadata({
   path: "/pricing",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function PricingPage() {
   return (

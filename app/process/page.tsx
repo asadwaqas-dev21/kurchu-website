@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
   path: "/process",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function ProcessPage() {
   return (
@@ -36,7 +36,7 @@ export default function ProcessPage() {
         lines={["The app development", "process: how an idea", <em key="em">becomes an app you ship.</em>]}
         lede="Every stage ends with something you can hold — a document, a prototype, a build. You install a real build on your own phone every week, and always know what's being decided and why."
         meta={["Discovery sprint in 10 working days", "Fortnightly demos with real builds", "Written weekly progress summary"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/services", label: "Our services" }}
       />
       <IdeaToProduct />

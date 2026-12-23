@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
   path: "/about",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function AboutPage() {
   return (
@@ -29,7 +29,7 @@ export default function AboutPage() {
         lines={["Senior people,", "a handful of products,", <em key="em">full accountability.</em>]}
         lede="Kurchu Software Solutions is a deliberately small team of product strategists, designers and engineers. The people you meet in the first call are the people who build your app."
         meta={["Senior-led. No junior hand-offs.", `Based in ${siteConfig.location}`, "Serving the UK, USA, Canada & UAE"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/work", label: "See our work" }}
         pageType="AboutPage"
       />

@@ -142,6 +142,7 @@ export const mvpTimeline: BlogPost = {
     { href: "/services/mvp-app-development", label: "MVP app development for startups" },
     { href: "/app-cost-estimator", label: "See the timeline and price for your own idea" },
     { href: "/app-ideas", label: "MVP plans for popular app types" },
+    { href: "/blog/how-to-build-an-app", label: "How to build an app: a step-by-step guide" },
     { href: "/process", label: "Our eight-stage delivery process" },
     { href: "/mobile-app-development", label: "Mobile app development services" },
     { href: "/blog/flutter-vs-react-native", label: "Flutter vs React Native: which should you choose?" },

@@ -8,6 +8,7 @@ import { buildEstimate, packEstimate } from "@/app/lib/estimate-share";
 import { PLATFORMS, formatUsd, getFeature, priceFor, type FeatureKey } from "@/app/lib/estimator";
 import { faqPageJsonLd } from "@/app/lib/jsonld";
 import { buildMetadata } from "@/app/lib/metadata";
+import { ExtraSections } from "@/app/premium-app-development/components/ExtraSections";
 import { Faq } from "@/app/premium-app-development/components/Faq";
 import { FinalCta } from "@/app/premium-app-development/components/FinalCta";
 import { IdeaPlanner } from "@/app/premium-app-development/components/IdeaPlanner";
@@ -91,7 +92,7 @@ export async function generateMetadata({ params }: Props) {
   });
 }
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default async function AppIdeaPage({ params }: Props) {
   const idea = getAppIdea((await params).slug);
@@ -119,7 +120,7 @@ export default async function AppIdeaPage({ params }: Props) {
         lines={[`${idea.name}:`, "features, cost", <em key="em">and timeline.</em>]}
         lede={idea.intro}
         meta={[`MVP from ${formatUsd(mvp.low)}`, weeks(mvp), `${idea.mvp.length} core features`]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: estimatorLink(idea), label: "Customise this estimate" }}
       />
 
@@ -149,7 +150,15 @@ export default async function AppIdeaPage({ params }: Props) {
                 What a {idea.name.toLowerCase()} <em>needs.</em>
               </>
             }
-            lede="The first release covers the core job; the rest can follow once real users are on board."
+            lede={
+              <>
+                The first release covers the core job; the rest can follow once real users are on board. See how our{" "}
+                <Link className="tlink" href="/services/mvp-app-development">
+                  MVP app development
+                </Link>{" "}
+                works.
+              </>
+            }
           />
           <div className="ie-features" {...rv()}>
             {[
@@ -262,6 +271,8 @@ export default async function AppIdeaPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <ExtraSections sections={idea.extras} />
 
       <Faq
         items={faqs}

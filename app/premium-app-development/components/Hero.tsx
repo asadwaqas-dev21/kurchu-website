@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Arr, Device, inquiry } from "./ui";
+import { Arr, Device, WhatsAppButton, inquiry } from "./ui";
 
 const flexRow = { display: "flex", gap: "12px", alignItems: "center" } as const;
 
@@ -18,28 +18,30 @@ export function Hero() {
               <span>Mobile app</span>
             </span>{" "}
             <span className="ln">
-              <span>development,</span>
+              <span>development for</span>
             </span>{" "}
             <span className="ln">
-              <span>engineered</span>
+              <span>startups &amp; SMEs,</span>
             </span>{" "}
             <span className="ln">
               <span>
-                <em>to be kept.</em>
+                <em>at a fixed price.</em>
               </span>
             </span>
           </h1>
           <p className="lede hero-sub hero-fade d2">
-            Kurchu is a senior product team for founders and operators. Every app is designed and engineered to be kept: strategy, UX, engineering and launch are run by the same people, so the app you approve in design is the app that ships.
+            We design, build and launch iOS and Android apps for businesses in the UK, US, UAE and Canada. One senior team, a written scope with a fixed price for each phase, and you own all of the code.
           </p>
           <div className="hero-ctas hero-fade d3">
             <a href="/contact" className="btn btn-primary" data-magnetic="" {...inquiry()}>
-              Start a Project <Arr />
+              Get a free quote <Arr />
             </a>
-            <Link className="btn btn-ghost" href="/work">
-              See selected work
-            </Link>
+            <WhatsAppButton />
           </div>
+          <p className="hero-note hero-fade d3">
+            Free and no obligation · Reply within one working day · Or{" "}
+            <Link href="/app-cost-estimator">price your app idea in 10 seconds</Link>
+          </p>
         </div>
 
         <div className="hero-stage" id="heroStage" aria-hidden="true">
@@ -99,7 +101,7 @@ export function Hero() {
               <circle cx="12" cy="12" r="9" />
               <path d="M12 7v5l3 2" />
             </svg>
-            Discovery sprint in 10 working days
+            Fixed price for each phase
           </div>
           <div>
             <svg viewBox="0 0 24 24">

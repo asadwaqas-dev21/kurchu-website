@@ -108,6 +108,7 @@ export const agencyVsFreelancerVsOffshore: BlogPost = {
   ],
   relatedLinks: [
     { href: "/blog/how-to-choose-an-app-development-company", label: "15 questions to ask an app development company" },
+    { href: "/blog/how-to-build-an-app", label: "How to build an app: a step-by-step guide" },
     { href: "/process", label: "How we run projects, stage by stage" },
     { href: "/locations", label: "How we work with clients in each market" },
     { href: "/contact", label: "Talk to us about your app" },

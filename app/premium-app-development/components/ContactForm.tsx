@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { enquiryMailto, enquiryWhatsApp, submitEnquiry, type EnquiryFields } from "@/app/lib/enquiry";
 import { BUDGET_BANDS as BUDGETS } from "@/app/lib/estimator";
 import { siteConfig } from "@/app/lib/site-config";
@@ -15,8 +15,13 @@ type Errors = Partial<Record<"name" | "email", string>>;
 /**
  * Contact form. Sends the brief to /api/inquiry (emailed to the team via
  * Resend); if that fails, hands it to the visitor's email app or WhatsApp.
+ *
+ * `compact` is the short version at the end of every page (name, email, phone, idea, budget):
+ * fewer fields, so more visitors finish it. Ids are per instance, as both can be on one page.
  */
-export function ContactForm() {
+export function ContactForm({ compact = false }: { compact?: boolean }) {
+  const uid = useId();
+  const id = (name: string) => `${uid}-${name}`;
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<EnquiryFields | null>(null);
   /** "delivered" = our server accepted it; "fallback" = handed to the visitor's email app. */
@@ -27,12 +32,13 @@ export function ContactForm() {
 
   // CTAs elsewhere link here as /contact?type=MVP&stage=Idea (see inquiry() in ui.tsx): pre-fill from that.
   useEffect(() => {
+    if (compact) return;
     const params = new URLSearchParams(window.location.search);
     const type = params.get("type");
     const stage = params.get("stage");
     if (type && SERVICES.includes(type) && serviceRef.current) serviceRef.current.value = type;
     if (stage && detailsRef.current && !detailsRef.current.value) detailsRef.current.value = `Where the project is today: ${stage.slice(0, 40)}.\n\n`;
-  }, []);
+  }, [compact]);
 
   function read(form: HTMLFormElement): EnquiryFields {
     const data = new FormData(form);
@@ -43,9 +49,11 @@ export function ContactForm() {
       company: value("company"),
       details: value("details"),
       answers: [
+        ["Phone / WhatsApp", value("phone")],
         ["Looking for", value("service")],
         ["Market", value("market")],
         ["Budget", value("budget")],
+        ["Sent from", compact ? `Quick quote form (${window.location.pathname})` : "Contact page"],
       ],
     };
   }
@@ -118,54 +126,64 @@ export function ContactForm() {
   }
 
   return (
-    <form className="cf" onSubmit={onSubmit} noValidate aria-label="Project enquiry">
+    <form className={`cf${compact ? " cf-compact" : ""}`} onSubmit={onSubmit} noValidate aria-label={compact ? "Free quote request" : "Project enquiry"}>
       {/* Honeypot: hidden from people, filled in by spam bots. */}
       <div className="cf-trap" aria-hidden="true">
-        <label htmlFor="cf-website">Website</label>
-        <input id="cf-website" name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id("website")}>Website</label>
+        <input id={id("website")} name="website" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="fields">
         <div className={`field${errors.name ? " err" : ""}`}>
-          <label htmlFor="cf-name">
+          <label htmlFor={id("name")}>
             Name <i>*</i>
           </label>
-          <input id="cf-name" name="name" autoComplete="name" placeholder="Your name" aria-invalid={!!errors.name} required />
+          <input id={id("name")} name="name" autoComplete="name" placeholder="Your name" aria-invalid={!!errors.name} required />
           <span className="msg" aria-live="polite">
             {errors.name}
           </span>
         </div>
         <div className={`field${errors.email ? " err" : ""}`}>
-          <label htmlFor="cf-email">
+          <label htmlFor={id("email")}>
             Email <i>*</i>
           </label>
-          <input id="cf-email" name="email" type="email" autoComplete="email" placeholder="you@company.com" aria-invalid={!!errors.email} required />
+          <input id={id("email")} name="email" type="email" autoComplete="email" placeholder="you@company.com" aria-invalid={!!errors.email} required />
           <span className="msg" aria-live="polite">
             {errors.email}
           </span>
         </div>
+        {!compact && (
+          <div className="field">
+            <label htmlFor={id("company")}>Company</label>
+            <input id={id("company")} name="company" autoComplete="organization" placeholder="Company or project name" />
+          </div>
+        )}
+        <div className={`field${compact ? " full" : ""}`}>
+          <label htmlFor={id("phone")}>Phone / WhatsApp</label>
+          <input id={id("phone")} name="phone" type="tel" autoComplete="tel" placeholder="Optional, for a quicker reply" />
+        </div>
+        {!compact && (
+          <>
+            <div className="field">
+              <label htmlFor={id("service")}>Looking for</label>
+              <select id={id("service")} name="service" defaultValue={SERVICES[0]} ref={serviceRef}>
+                {SERVICES.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+            <div className="field">
+              <label htmlFor={id("market")}>Your market</label>
+              <select id={id("market")} name="market" defaultValue={MARKETS[0]}>
+                {MARKETS.map((option) => (
+                  <option key={option}>{option}</option>
+                ))}
+              </select>
+            </div>
+          </>
+        )}
         <div className="field full">
-          <label htmlFor="cf-company">Company</label>
-          <input id="cf-company" name="company" autoComplete="organization" placeholder="Company or project name" />
-        </div>
-        <div className="field">
-          <label htmlFor="cf-service">Looking for</label>
-          <select id="cf-service" name="service" defaultValue={SERVICES[0]} ref={serviceRef}>
-            {SERVICES.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <label htmlFor="cf-market">Your market</label>
-          <select id="cf-market" name="market" defaultValue={MARKETS[0]}>
-            {MARKETS.map((option) => (
-              <option key={option}>{option}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field full">
-          <label htmlFor="cf-budget">Approximate budget</label>
-          <select id="cf-budget" name="budget" defaultValue="">
+          <label htmlFor={id("budget")}>Approximate budget</label>
+          <select id={id("budget")} name="budget" defaultValue="">
             <option value="">Prefer not to say</option>
             {BUDGETS.map((option) => (
               <option key={option}>{option}</option>
@@ -173,13 +191,18 @@ export function ContactForm() {
           </select>
         </div>
         <div className="field full">
-          <label htmlFor="cf-details">Project details</label>
-          <textarea id="cf-details" name="details" ref={detailsRef} placeholder="What are you building, who is it for, and what does success look like?"></textarea>
+          <label htmlFor={id("details")}>{compact ? "What do you want to build?" : "Project details"}</label>
+          <textarea
+            id={id("details")}
+            name="details"
+            ref={detailsRef}
+            placeholder={compact ? "A sentence or two is enough" : "What are you building, who is it for, and what does success look like?"}
+          ></textarea>
         </div>
       </div>
       <div className="cf-acts">
         <button type="submit" className="btn btn-primary" disabled={sending}>
-          {sending ? "Sending…" : "Send my brief"} <Arr />
+          {sending ? "Sending…" : compact ? "Get my free quote" : "Send my brief"} <Arr />
         </button>
         <p className="cf-fine">
           Sent straight to our team. A senior member replies within one working day. See our{" "}

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eaf5ff"/>
+      <stop offset="1" stop-color="#c7e4fb"/>
+    </linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#1e8fe0"/>
+      <stop offset="1" stop-color="#0b3f78"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#0b3f78" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="600" cy="375" r="300" fill="#fff" opacity=".5"/>
+  <!-- phone -->
+  <g filter="url(#sh)">
+    <rect x="475" y="135" width="250" height="480" rx="44" fill="#0b1220"/>
+    <rect x="489" y="149" width="222" height="452" rx="34" fill="url(#scr)"/>
+  </g>
+  <rect x="560" y="165" width="80" height="20" rx="10" fill="#0b1220"/>
+  <!-- in-app: shield with padlock -->
+  <path d="M600 220l74 26v56c0 52-34 84-74 100-40-16-74-48-74-100v-56z" fill="#fff" fill-opacity=".92"/>
+  <rect x="572" y="290" width="56" height="46" rx="9" fill="#1e8fe0"/>
+  <path d="M582 290v-14a18 18 0 0 1 36 0v14" stroke="#1e8fe0" stroke-width="9"/>
+  <circle cx="600" cy="310" r="6" fill="#fff"/><path d="M600 312v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <!-- checklist rows -->
+  <g fill="#fff" fill-opacity=".3">
+    <rect x="512" y="430" width="176" height="40" rx="12"/>
+    <rect x="512" y="482" width="176" height="40" rx="12"/>
+    <rect x="512" y="534" width="176" height="40" rx="12"/>
+  </g>
+  <g stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M526 450l7 7 12-12M526 502l7 7 12-12M526 554l7 7 12-12"/>
+  </g>
+  <path d="M560 450h100M560 502h80M560 554h90" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+  <!-- badges -->
+  <g filter="url(#sh)">
+    <circle cx="300" cy="235" r="60" fill="#fff"/>
+    <circle cx="255" cy="485" r="58" fill="#fff"/>
+    <circle cx="905" cy="225" r="58" fill="#fff"/>
+    <circle cx="945" cy="485" r="62" fill="#fff"/>
+  </g>
+  <!-- key -->
+  <circle cx="282" cy="235" r="18" stroke="#1e8fe0" stroke-width="8"/>
+  <path d="M300 235h36M324 235v14M336 235v10" stroke="#1e8fe0" stroke-width="8" stroke-linecap="round"/>
+  <!-- fingerprint: biometrics -->
+  <g stroke="#1e8fe0" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M232 492a23 23 0 0 1 46 0v8"/>
+    <path d="M242 506v-14a13 13 0 0 1 26 0v18"/>
+    <path d="M255 492v28"/>
+    <path d="M224 478a33 33 0 0 1 62 0"/>
+  </g>
+  <!-- code brackets: secure code -->
+  <path d="M885 205l-18 20 18 20M925 205l18 20-18 20" stroke="#1e8fe0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M912 200l-14 50" stroke="#0b1220" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+  <!-- cloud with lock: secure API -->
+  <path d="M918 500a18 18 0 0 1 2-36 26 26 0 0 1 50 6 15 15 0 0 1 0 30z" fill="#1e8fe0"/>
+  <rect x="934" y="484" width="22" height="18" rx="4" fill="#fff"/>
+  <path d="M938 484v-5a7 7 0 0 1 14 0v5" stroke="#fff" stroke-width="4"/>
+  <path d="M360 235C420 235 440 255 475 265M847 225C790 230 750 250 725 270M725 480C800 485 850 485 883 485M313 485C390 485 430 480 475 470" stroke="#1e8fe0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+</svg>

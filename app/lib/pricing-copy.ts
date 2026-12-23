@@ -47,3 +47,12 @@ export const MVP_COST_ANSWER = `It depends on what the first release must do: ${
 
 /** "What does booking app development cost?" — salon, clinic and cleaning plans. */
 export const BOOKING_COST_ANSWER = `Booking app development with Kurchu is priced from our feature table: a salon booking app's first release is estimated at ${range(firstRelease("salon-booking-app"))}, a clinic appointment app at ${range(firstRelease("doctor-appointment-app"))} and a cleaning business app at ${range(firstRelease("cleaning-service-app"))}. Calendars, reminders and an admin dashboard are included; extras such as loyalty or reviews add to the price.`;
+
+/**
+ * First release of any feature set (one codebase, ready-made design), from the same table:
+ * price range and weeks as display strings. For guides about app types without an App Ideas plan.
+ */
+export function firstReleaseFor(keys: FeatureKey[]) {
+  const release = priceFor(keys, "cross-platform", "template");
+  return { price: range(release), weeks: `${release.weeks[0]}–${release.weeks[1]} weeks` };
+}

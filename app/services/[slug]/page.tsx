@@ -6,6 +6,7 @@ import { faqPageJsonLd, serviceJsonLd } from "@/app/lib/jsonld";
 import { buildMetadata } from "@/app/lib/metadata";
 import { getSpecialistService, specialistServices } from "@/app/lib/specialist-services";
 import { Guides } from "@/app/premium-app-development/components/Cities";
+import { ExtraSections } from "@/app/premium-app-development/components/ExtraSections";
 import { Faq } from "@/app/premium-app-development/components/Faq";
 import { FinalCta } from "@/app/premium-app-development/components/FinalCta";
 import { PageHero } from "@/app/premium-app-development/components/PageHero";
@@ -21,7 +22,7 @@ export function generateStaticParams() {
   return specialistServices.map((service) => ({ slug: service.slug }));
 }
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export async function generateMetadata(props: PageProps<"/services/[slug]">) {
   const { slug } = await props.params;
@@ -59,7 +60,7 @@ export default async function SpecialistServicePage(props: PageProps<"/services/
         lines={[service.lines[0], service.lines[1], <em key="em">{service.lines[2]}</em>]}
         lede={service.lede}
         meta={service.meta}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/app-cost-estimator", label: "Estimate my app free" }}
       />
 
@@ -136,6 +137,8 @@ export default async function SpecialistServicePage(props: PageProps<"/services/
           </ol>
         </div>
       </section>
+
+      <ExtraSections sections={service.extras} />
 
       <section className="section mkt" id="quote" aria-labelledby="quote-title" style={{ paddingTop: 0 }}>
         <div className="wrap">

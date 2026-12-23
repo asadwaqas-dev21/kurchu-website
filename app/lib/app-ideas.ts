@@ -7,6 +7,7 @@
  *  request time.
  * ──────────────────────────────────────────────*/
 import type { FeatureKey } from "./estimator";
+import type { ExtraSection } from "./extra-sections";
 
 export type AppIdea = {
   slug: string;
@@ -23,6 +24,8 @@ export type AppIdea = {
   standOut: string[];
   launchTips: string[];
   questions: string[];
+  /** Optional sections after the advice, e.g. "your own app vs off-the-shelf software". */
+  extras?: ExtraSection[];
   faqs: Array<{ q: string; a: string }>;
 };
 
@@ -59,10 +62,41 @@ export const appIdeas: AppIdea[] = [
       "Start with deposits only for long or expensive services, not every booking.",
     ],
     questions: ["How many branches and stylists will use the calendar?", "Do you need deposits, full payment in the app, or pay at the salon?"],
+    extras: [
+      {
+        id: "own-app-vs-booking-software",
+        eyebrow: "Own app or booking software?",
+        title: "Your own salon app vs salon booking software",
+        lede: "Booking software is the quickest way to take appointments online. Your own app pays off when regular clients are the heart of the business:",
+        table: {
+          caption: "Custom salon booking app vs salon booking software",
+          headers: ["Compare", "Salon booking software", "Your own salon app"],
+          rows: [
+            ["How you pay", "A monthly subscription, sometimes plus fees on bookings or payments", "A one-off build, then hosting and updates"],
+            ["Client experience", "Your salon inside the provider's app or booking page", "Your brand on clients' home screens"],
+            ["New clients", "Some providers list you in a marketplace", "You bring your own clients"],
+            ["Features", "A standard calendar, reminders and payments", "Built around your services, such as long specialist appointments"],
+            ["Best for", "A single salon that needs online booking this week", "Chains, busy salons and brands that want loyalty and rebooking in their own app"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Can the salon app work with walk-in clients too?",
         a: "Yes. Staff can add walk-ins and phone bookings from the dashboard, so the app's calendar always shows real availability and online clients never book a slot that is already taken.",
+      },
+      {
+        q: "Does a salon need its own app, or is booking software enough?",
+        a: "Booking software is enough for many single salons, and it is the quickest way to start taking online bookings. Your own app earns its place when you have many regular clients: one-tap rebooking, loyalty and your brand on their home screen bring them back, with no per-booking fees. Chains and busy salons usually benefit most.",
+      },
+      {
+        q: "Can the app handle long or specialist services, such as locs or extensions?",
+        a: "Yes. Each service can have its own duration, buffer time, deposit and required stylist skills, so a four-hour loc install or a two-part extensions appointment books the right person for the right length of time. Clients can also answer consultation questions when they book, so the stylist is prepared before they arrive.",
+      },
+      {
+        q: "Can salon suites or booth renters share one app?",
+        a: "Yes. Each stylist or suite can have their own calendar, services, prices and payouts inside one branded app, while the owner sees bookings across the building. That needs separate user roles and split payments, which adds to the build, and the planner on this page shows how added features change the price.",
       },
       {
         q: "Should a salon app take full payment or a deposit?",
@@ -106,10 +140,41 @@ export const appIdeas: AppIdea[] = [
       "Decide early whether you employ riders or use a delivery partner; it changes the app.",
     ],
     questions: ["Will you run your own riders or use a delivery partner?", "Is it one restaurant brand or a marketplace of many?"],
+    extras: [
+      {
+        id: "own-app-vs-platforms",
+        eyebrow: "Own app or delivery platforms?",
+        title: "Your own ordering app vs delivery marketplaces",
+        lede: "Most restaurants use more than one channel. The real question is where your regular customers order:",
+        table: {
+          caption: "Own restaurant ordering app vs delivery marketplaces vs subscription ordering apps",
+          headers: ["Compare", "Delivery marketplaces", "Subscription ordering app", "Your own custom app"],
+          rows: [
+            ["How you pay", "A commission on every order", "A monthly fee for a templated app", "A one-off build, then hosting and updates"],
+            ["New customers", "Strong: diners browse the marketplace", "Weak: you bring your own customers", "Weak at first: you bring your own customers"],
+            ["Customer data", "Mostly held by the platform", "Shared with the provider", "Yours, in your own database"],
+            ["Branding and features", "The platform's app and rules", "Your logo on a shared template", "Built around your menu, kitchen and delivery model"],
+            ["Best for", "Being discovered by new diners", "A single restaurant that wants ordering quickly", "Groups, cloud kitchens and delivery startups"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Does a food delivery app need separate apps for riders?",
         a: "Not necessarily. One app with separate roles can serve customers, restaurants and riders at first; many businesses split the rider app out later, once rider volumes justify a dedicated experience.",
+      },
+      {
+        q: "Is it cheaper to build an app than to pay delivery commissions?",
+        a: "It depends on how many orders come from regular customers. Marketplace commissions are charged on every order, so a restaurant with steady repeat business can recover a one-off build over time by moving those regulars to its own app. Marketplaces still bring new diners, so most restaurants keep both and use offers to move regulars across.",
+      },
+      {
+        q: "How are delivery fees and minimum orders set?",
+        a: "From the admin dashboard. You draw delivery zones or set distance bands, then give each its own fee, minimum order and delivery time; free delivery above a basket value is a common option. Changes apply straight away, so you can adjust for busy periods without releasing a new version of the app.",
+      },
+      {
+        q: "Can staff update the menu and prices themselves?",
+        a: "Yes. Dishes, prices, photos, add-ons and opening hours are edited in the web dashboard and appear in the app straight away. Staff can mark an item sold out during service, schedule breakfast or lunch menus, and pause ordering when the kitchen is too busy.",
       },
       {
         q: "Can a food delivery app support cash on delivery?",
@@ -510,10 +575,33 @@ export const appIdeas: AppIdea[] = [
       "Set honest delivery dates in busy seasons and stick to them.",
     ],
     questions: ["Do customers visit for measurements, or measure themselves?", "Do you need home delivery or pickup only?"],
+    extras: [
+      {
+        id: "tailor-app-advantages",
+        eyebrow: "Why it pays off",
+        title: "What a tailor app does for a small shop or boutique",
+        cards: [
+          { title: "Measurements on file", body: "Every customer's measurements are stored once and reused, so repeat orders need no new fitting." },
+          { title: "Fewer status calls", body: "Customers see whether their order is being cut, stitched or is ready, instead of phoning the shop." },
+          { title: "Alterations booked from home", body: "Customers describe the change they need and book a drop-off or fitting slot that suits them." },
+          { title: "Deadlines under control", body: "Daily order limits and cut-off dates keep Eid and wedding seasons manageable." },
+          { title: "A boutique catalogue", body: "Ready-to-wear and made-to-measure designs with fabric choices turn browsing into ordering." },
+          { title: "Customers who come back", body: "Seasonal reminders and one-tap reorders bring regular customers back without a phone call." },
+        ],
+      },
+    ],
     faqs: [
       {
         q: "Can customers enter their own measurements in a tailor app?",
         a: "Yes. The app can guide customers through self-measurement with diagrams, while the shop can mark measurements as verified after a fitting — so repeat orders use numbers the tailor trusts.",
+      },
+      {
+        q: "What features does a tailor app need?",
+        a: "For a first release: customer accounts with saved measurements, a catalogue of designs and fabrics, fitting or drop-off booking, order status notifications and a dashboard for the shop. Online payment, photo uploads, chat and a loyalty scheme can follow once customers are using the app. The full feature list and its cost are on this page.",
+      },
+      {
+        q: "Is a custom tailor app better than generic tailoring software?",
+        a: "It depends on what you need. Generic tailoring software is a quick way to record orders and measurements inside the shop. A custom app puts your own brand in front of customers, with your catalogue, booking and order updates on their phone, so it works as a sales channel as well as a record of orders.",
       },
       {
         q: "Can a tailor app handle busy seasons like Eid?",
@@ -554,6 +642,25 @@ export const appIdeas: AppIdea[] = [
       "Ask for a rating after every visit and act on low scores the same day.",
     ],
     questions: ["Are cleaners employees or independent contractors?", "Do customers book one-off cleans, recurring cleans, or both?"],
+    extras: [
+      {
+        id: "own-app-vs-software",
+        eyebrow: "Own app or cleaning software?",
+        title: "Your own app vs off-the-shelf cleaning software",
+        lede: "Scheduling and invoicing tools for cleaning businesses are quick to start with. A custom app earns its place when customers book you directly, and often:",
+        table: {
+          caption: "Custom cleaning business app vs off-the-shelf cleaning software",
+          headers: ["Compare", "Off-the-shelf cleaning software", "Your own cleaning app"],
+          rows: [
+            ["How you pay", "A monthly subscription, often priced per user, for as long as you use it", "A one-off build, then hosting and updates"],
+            ["Customer experience", "A booking page or portal in the software's own design", "Your brand in the App Store and Google Play"],
+            ["Features", "The vendor's roadmap, shared with every other customer", "Built around how you book, price and assign jobs"],
+            ["Customer data", "Held on the vendor's platform; exports vary", "In your own database, under your control"],
+            ["Best for", "Small teams that mainly need scheduling, quotes and invoices now", "Growing companies with repeat customers, or a marketplace of cleaners"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Can a cleaning app handle recurring bookings?",
@@ -562,6 +669,18 @@ export const appIdeas: AppIdea[] = [
       {
         q: "How does a cleaning app assign cleaners?",
         a: "The dashboard matches bookings to cleaners by area, availability and skills. Staff can reassign with a tap, and cleaners see their day's jobs, addresses and notes in their own view of the app.",
+      },
+      {
+        q: "Is a custom app cheaper than cleaning business software?",
+        a: "Not at the start. Subscription software is cheaper for the first months, especially for a small team. A custom app costs more up front but has no per-user licence fees, so it can pay for itself for companies with many cleaners or repeat customers. Compare the subscription over three years with the build cost on this page before deciding.",
+      },
+      {
+        q: "Can the app send invoices after each clean?",
+        a: "Yes. When a cleaner marks a visit complete, the app can charge the customer's saved card or email an invoice, and the dashboard shows what is paid and outstanding. Recurring customers are billed automatically on their schedule, and an accounting integration can sync the records to Xero or QuickBooks.",
+      },
+      {
+        q: "Can I build a marketplace for independent cleaners?",
+        a: "Yes, though it is a bigger build than an app for your own team. A marketplace adds cleaner sign-up and ID checks, ratings for both sides and split payouts, so each cleaner is paid and the platform keeps its fee. Start in one area with a small group of vetted cleaners, then expand once bookings are steady.",
       },
     ],
   },

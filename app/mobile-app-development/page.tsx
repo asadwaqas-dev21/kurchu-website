@@ -24,7 +24,7 @@ export const metadata = buildMetadata({
   path: "/mobile-app-development",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 const idea = (slug: string) => appIdeas.find((i) => i.slug === slug);
 
@@ -197,7 +197,7 @@ export default function MobileAppDevelopmentPage() {
         lines={["Custom mobile app", "development for", <em key="em">startups & businesses.</em>]}
         lede="iOS and Android apps — native, Flutter or React Native — taken from product strategy and UX through backend, testing, store launch and ongoing support by one senior team."
         meta={["iOS · Android · Flutter · React Native", `Apps from ${formatUsd(MIN_PRICE)}, priced by scope`, "You own 100% of the code"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/app-cost-estimator", label: "Estimate my app free" }}
       />
 

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useId, type CSSProperties, type ReactNode } from "react";
+import { enquiryWhatsApp } from "@/app/lib/enquiry";
 import { renderDevice, type ScreenName } from "../screens";
 
 /** Typed helper for inline CSS custom properties. */
@@ -11,6 +12,34 @@ export function rv(delay?: string, kind?: "fade" | "mask") {
     "data-reveal": kind ?? "",
     style: delay ? vars({ "--d": delay }) : undefined,
   };
+}
+
+/** WhatsApp chat with the team, with a short opening message filled in. */
+export const WHATSAPP_HREF = enquiryWhatsApp();
+
+export function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2.2A9.7 9.7 0 0 0 3.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.4 1 2.5.1.2 1.7 2.7 4.2 3.8 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.5-.3Z" />
+    </svg>
+  );
+}
+
+/** Outlined "WhatsApp us" button; `iconOnly` for tight spaces (keeps an accessible name). */
+export function WhatsAppButton({ label = "WhatsApp us", iconOnly = false, small = false }: { label?: string; iconOnly?: boolean; small?: boolean }) {
+  return (
+    <a
+      className={`btn btn-ghost btn-wa${small ? " btn-sm" : ""}`}
+      href={WHATSAPP_HREF}
+      target="_blank"
+      rel="noopener"
+      aria-label={iconOnly ? label : undefined}
+      data-track="whatsapp"
+    >
+      <WhatsAppIcon />
+      {!iconOnly && label}
+    </a>
+  );
 }
 
 /**

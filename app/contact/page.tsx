@@ -19,7 +19,7 @@ export const metadata = buildMetadata({
   path: "/contact",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 const { email, phone, phoneDisplay } = siteConfig.contact;
 

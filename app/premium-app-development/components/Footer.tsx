@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/app/lib/site-config";
 import { email, footerColumns } from "../data";
-import { Arr, ExternalArrow, LogoMark, inquiry } from "./ui";
+import { Arr, ExternalArrow, LogoMark, WhatsAppButton, inquiry } from "./ui";
 
 /** `stickyCta` is off on /contact, where the page itself is the call to action. */
 export function Footer({ stickyCta = true }: { stickyCta?: boolean }) {
@@ -60,9 +60,12 @@ export function Footer({ stickyCta = true }: { stickyCta?: boolean }) {
       {stickyCta && (
         <div className="mcta" id="mcta">
           <span>Have an app in mind?</span>
-          <a href="/contact" className="btn btn-primary btn-sm" {...inquiry()}>
-            Start a Project <Arr />
-          </a>
+          <span className="mcta-acts">
+            <WhatsAppButton iconOnly small label="WhatsApp Kurchu" />
+            <a href="/contact" className="btn btn-primary btn-sm" {...inquiry()}>
+              Free quote <Arr />
+            </a>
+          </span>
         </div>
       )}
     </>

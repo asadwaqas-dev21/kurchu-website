@@ -5,6 +5,7 @@
  *  they don't compete with the pillar or each other. They show no prices or
  *  timelines: each ends with the approved quotation steps instead (data.ts).
  * ──────────────────────────────────────────────*/
+import type { ExtraSection } from "./extra-sections";
 import type { ServiceLine } from "./jsonld";
 
 export type SpecialistService = ServiceLine & {
@@ -27,6 +28,8 @@ export type SpecialistService = ServiceLine & {
   steps: { title: string; items: Array<{ title: string; body: string }> };
   /** Quotation section: page-specific heading and intro above the approved quote steps. */
   quote: { title: string; lede: string };
+  /** Optional page-specific sections after "How it works" (see lib/extra-sections.ts). */
+  extras?: ExtraSection[];
   faqs: Array<{ q: string; a: string }>;
   /** Blog guides shown at the end (slugs). */
   guides: string[];
@@ -42,8 +45,8 @@ export const specialistServices: SpecialistService[] = [
     path: "/services/cross-platform-app-development",
     serviceType: "Cross-platform mobile application development",
     description: "iOS and Android apps from one Flutter or React Native codebase — designed, built, tested and launched to both stores by one team.",
-    seoTitle: "Cross-Platform App Development Services | Kurchu",
-    metaDescription: "Cross-platform app development services with Flutter and React Native: one codebase for iOS and Android, built and launched by a senior team. Priced by scope.",
+    seoTitle: "Cross-Platform & Hybrid App Development Services | Kurchu",
+    metaDescription: "Cross-platform and hybrid app development with Flutter and React Native: one codebase for iOS and Android, built and launched by a senior team. Priced by scope.",
     eyebrow: "Cross-platform & hybrid app development",
     lines: ["Cross-platform app", "development: one codebase,", "both app stores."],
     lede: "Flutter and React Native apps for iOS and Android, built by one senior team from a single codebase — native-feeling, fully tested on both platforms and launched to the App Store and Google Play.",
@@ -91,6 +94,39 @@ export const specialistServices: SpecialistService[] = [
       title: "A fixed quote for your cross-platform app",
       lede: "Every cross-platform project is priced from its own scope — the features, integrations and design it needs — never by the hour. Start with a free discovery call and get a written scope with a fixed price for the first phase.",
     },
+    extras: [
+      {
+        id: "cross-platform-vs-hybrid-vs-native",
+        eyebrow: "Cross-platform, hybrid or native",
+        title: "Three ways to build for iOS and Android",
+        lede: "\"Hybrid\" and \"cross-platform\" are often used as if they were the same thing. They are not, and the difference shows up in how the app feels:",
+        table: {
+          caption: "Cross-platform, hybrid and native app development compared",
+          headers: ["Compare", "Cross-platform (Flutter, React Native)", "Hybrid (web view: Ionic, Cordova)", "Native (Swift, Kotlin)"],
+          rows: [
+            ["How it works", "One codebase renders real app screens on both platforms", "A web page runs inside an app shell", "A separate app written for each platform"],
+            ["Codebases", "One", "One, often reusing web code", "Two"],
+            ["Look and feel", "Native-feeling, smooth animation", "Often feels like a website", "Each platform's own components"],
+            ["Device features", "Most through plugins; native modules for the rest", "Through plugins, with more limits", "Everything, on day one"],
+            ["Best for", "Most business and consumer apps", "Simple content apps and internal tools", "Heavy device work, AR, advanced audio or video"],
+          ],
+        },
+      },
+      {
+        id: "platform-specific-work",
+        eyebrow: "One codebase, two platforms",
+        title: "What still differs between iOS and Android",
+        lede: "Most of a cross-platform app is written once, but some work is always platform-specific. We plan and test it on both from the first sprint:",
+        cards: [
+          { title: "Push notifications", body: "Apple and Google each have their own notification service, setup and permission prompt, and each is tested separately." },
+          { title: "Payments", body: "Apple Pay and Google Pay, plus each store's rules on when in-app purchase is required for digital goods." },
+          { title: "Privacy declarations", body: "Apple's privacy labels and App Tracking Transparency, and Google Play's data safety form, completed for your app." },
+          { title: "Platform conventions", body: "Back gestures, navigation patterns, date pickers and share sheets behave the way each platform's users expect." },
+          { title: "Widgets and watch apps", body: "Home-screen widgets, Live Activities and watch apps are written natively and connected to the shared code." },
+          { title: "Store review", body: "Two listings, two sets of screenshots and two review processes, each with its own guidelines and timing." },
+        ],
+      },
+    ],
     faqs: [
       {
         q: "What is the difference between cross-platform and hybrid apps?",
@@ -111,6 +147,18 @@ export const specialistServices: SpecialistService[] = [
       {
         q: "Can you convert my existing native app to Flutter or React Native?",
         a: "Yes, usually in phases rather than one big rewrite. We start with a fixed-price audit of the current apps, then plan a migration that keeps the live app serving customers — for example rebuilding one section at a time, or launching the new app once it reaches feature parity. The audit tells you honestly whether migrating will save money over maintaining two native apps.",
+      },
+      {
+        q: "How much code is shared between iOS and Android?",
+        a: "Usually the large majority: screens, business logic, networking and data storage are written once. The platform-specific parts are small but important, such as push notification setup, payments, privacy declarations, widgets and the store listings. We plan those from the first sprint and test every release on real iPhones and Android phones, so the shared code never hides a problem on one platform.",
+      },
+      {
+        q: "Is hybrid app development still a good choice?",
+        a: "Sometimes. A web-view hybrid built with Ionic or Cordova can suit a simple content app or an internal tool, especially when it reuses an existing website. For customer-facing apps, Flutter and React Native usually give a smoother, more native-feeling result at a similar cost, which is why we build with them. If your project is already hybrid, we can audit it and advise.",
+      },
+      {
+        q: "What about Kotlin Multiplatform?",
+        a: "Kotlin Multiplatform shares business logic between iOS and Android while each platform can keep its own native interface, and Compose Multiplatform can share the interface as well. It suits teams that already have a strong Kotlin Android app. For most new products we recommend Flutter or React Native, which have larger ecosystems of plugins and developers, and we explain the trade-off in writing.",
       },
     ],
     guides: ["flutter-vs-react-native", "flutter-vs-native-mobile-app", "how-long-does-it-take-to-build-an-mvp"],
@@ -172,6 +220,25 @@ export const specialistServices: SpecialistService[] = [
       title: "A fixed quote for your iOS app",
       lede: "Your iOS project is priced from its own scope — the screens, Apple features and integrations it needs, and whether Android should follow. Start with a free discovery call and get a written scope with a fixed price for the first phase.",
     },
+    extras: [
+      {
+        id: "ios-vs-cross-platform",
+        eyebrow: "Native iOS or cross-platform",
+        title: "Which route fits your app?",
+        lede: "Native Swift is the best tool for some products and the wrong one for others. The honest comparison:",
+        table: {
+          caption: "Native iOS app development vs cross-platform development",
+          headers: ["Compare", "Native iOS (Swift)", "Cross-platform (Flutter or React Native)"],
+          rows: [
+            ["Platforms", "iPhone and iPad; Android is a separate app", "iOS and Android from one codebase"],
+            ["Apple features", "Every Apple framework on day one, including widgets and Live Activities", "Most features through plugins; some need native Swift code"],
+            ["Look and feel", "Apple's own components and gestures by default", "Close to native, with deliberate iOS polish"],
+            ["Cost if you also need Android", "Higher: a second app to build and maintain", "Lower: most of the work is done once"],
+            ["Best for", "iPhone-first audiences and Apple-centric products", "Reaching iPhone and Android users on one budget"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "Should I build for iOS first or for both platforms?",
@@ -192,6 +259,14 @@ export const specialistServices: SpecialistService[] = [
       {
         q: "Do you design for iPad as well as iPhone?",
         a: "Yes, when your users need it. iPad apps get layouts designed for the larger screen, split view and multitasking rather than a stretched phone interface, and Apple Pencil support where it is useful. We recommend an iPad version only when it serves your users, because every extra device adds design, testing and maintenance to each future release, and we price it separately so you can decide.",
+      },
+      {
+        q: "What does custom iOS app development include?",
+        a: "Everything from idea to the App Store: discovery, iOS-native design that follows Apple's Human Interface Guidelines, Swift and SwiftUI engineering, a backend and admin tools where the app needs them, TestFlight builds every sprint, and the App Store listing, review and launch. Apple features such as Apple Pay, subscriptions, widgets and push notifications are added as your product needs them.",
+      },
+      {
+        q: "Do you build iOS apps in SwiftUI or UIKit?",
+        a: "Mostly SwiftUI, Apple's modern interface framework, which makes screens quicker to build and easier to maintain. We use UIKit where it is still the better tool, such as some complex lists, camera screens or an older app being extended, and the two work side by side in one project. The choice is made screen by screen, for the long-term health of your code.",
       },
     ],
     guides: ["flutter-vs-native-mobile-app", "how-long-does-it-take-to-build-an-mvp", "how-to-choose-an-app-development-company"],
@@ -253,6 +328,39 @@ export const specialistServices: SpecialistService[] = [
       title: "A fixed quote for your Android app",
       lede: "Your Android project is priced from its own scope — the features, devices and integrations it needs, and whether iOS should follow. Start with a free discovery call and get a written scope with a fixed price for the first phase.",
     },
+    extras: [
+      {
+        id: "android-vs-cross-platform",
+        eyebrow: "Native Android or cross-platform",
+        title: "Which route fits your app?",
+        lede: "Native Kotlin is the right tool for some Android products and more than others need. The honest comparison:",
+        table: {
+          caption: "Native Android app development vs cross-platform development",
+          headers: ["Compare", "Native Android (Kotlin)", "Cross-platform (Flutter or React Native)"],
+          rows: [
+            ["Platforms", "Android phones, tablets and devices; iOS is a separate app", "Android and iOS from one codebase"],
+            ["Device access", "Full: Bluetooth, background services, scanners, kiosks", "Most features through plugins; some need native Kotlin code"],
+            ["Entry-level phones", "Easiest to tune for memory, app size and start-up time", "Good for most apps, with a larger minimum app size"],
+            ["Cost if you also need iOS", "Higher: a second app to build and maintain", "Lower: most of the work is done once"],
+            ["Best for", "Android-first markets, field and hardware apps", "Reaching Android and iPhone users on one budget"],
+          ],
+        },
+      },
+      {
+        id: "android-testing",
+        eyebrow: "Testing across Android devices",
+        title: "How we test Android apps before release",
+        lede: "Android runs on thousands of device models, so testing is planned around the phones your customers actually use:",
+        cards: [
+          { title: "A real device matrix", body: "Budget, mid-range and flagship phones from the brands your users own, chosen from your analytics or market data." },
+          { title: "Android versions", body: "The oldest version you support and the newest release, plus the target API level Google Play currently requires." },
+          { title: "Manufacturer quirks", body: "Aggressive battery savers on some brands stop background work, so location, sync and reminders are tested on those phones." },
+          { title: "Screens and foldables", body: "Small phones, large phones, tablets and foldables, with font scaling, dark theme and TalkBack switched on." },
+          { title: "Play testing tracks", body: "Internal and closed testing tracks put real builds in testers' hands, and Google's pre-launch report flags crashes early." },
+          { title: "Staged rollout", body: "Each release reaches a small share of users first while we watch the crash and ANR rates in Android vitals." },
+        ],
+      },
+    ],
     faqs: [
       {
         q: "Is it harder to build for Android than for iOS?",
@@ -273,6 +381,18 @@ export const specialistServices: SpecialistService[] = [
       {
         q: "Can you take over an existing Android app?",
         a: "Yes. We start with a fixed-price audit of the code, libraries, architecture and Play Console status, including target API level and policy warnings. You receive a prioritised plan of what to keep, fix or rebuild, and older Java code can move to Kotlin and Jetpack Compose step by step while the live app keeps serving customers. Access moves into your own accounts at handover.",
+      },
+      {
+        q: "Why do you build Android apps with Kotlin and Jetpack Compose?",
+        a: "Kotlin is Google's recommended language for Android, and Jetpack Compose is its modern toolkit for building screens. Together they need less code than older Java and XML layouts, which means fewer bugs and faster changes. Compose also makes dark theme, font scaling and tablet layouts easier to get right. Both work alongside existing Java code, so older apps can move across gradually.",
+      },
+      {
+        q: "Which Android versions should my app support?",
+        a: "It depends on your customers' phones. Supporting older versions reaches more people but adds testing and limits some newer features, so we check your analytics or market data and agree a minimum version during discovery. Separately, Google Play requires apps to target a recent Android version to publish updates, and we keep your app current with that requirement after launch.",
+      },
+      {
+        q: "Do I need testers before publishing on Google Play?",
+        a: "With a company developer account, you can publish once the app passes review, though we still run internal and closed tests first. New personal developer accounts currently must run a closed test with at least 12 testers for 14 days before going public. That is one reason we recommend registering the Play Console account to your company, with a D-U-N-S number, from the start.",
       },
     ],
     guides: ["flutter-vs-native-mobile-app", "how-long-does-it-take-to-build-an-mvp", "how-to-choose-an-app-development-company"],
@@ -334,6 +454,52 @@ export const specialistServices: SpecialistService[] = [
       title: "A fixed quote for your MVP",
       lede: "The MVP line agreed in discovery sets the price: what is in the first release, and what deliberately waits. Start with a free discovery call and get a written scope with a fixed price for the first phase.",
     },
+    extras: [
+      {
+        id: "mvp-vs-prototype",
+        eyebrow: "Proof of concept, prototype or MVP",
+        title: "Which first step does your idea need?",
+        lede: "Founders often ask for an MVP when a smaller first step would answer their question sooner. The three do different jobs:",
+        table: {
+          caption: "Proof of concept vs prototype vs MVP",
+          headers: ["Compare", "Proof of concept", "Clickable prototype", "MVP"],
+          rows: [
+            ["Answers", "Can this be built at all?", "Will users understand and want it?", "Will users actually use it, and pay?"],
+            ["What it is", "A small technical experiment, rarely shown to users", "Designed screens that link together, with no real data", "Real, production-quality software with a narrow scope"],
+            ["Who sees it", "Your team and investors", "A handful of test users", "Real customers, through the App Store and Google Play"],
+            ["Stores data or takes payments", "Rarely", "No", "Yes"],
+            ["Best when", "The core technology is unproven, such as a new AI or hardware feature", "The flows are new and you want feedback before any code", "Demand needs proving with real behaviour, not opinions"],
+          ],
+        },
+      },
+      {
+        id: "mvp-types",
+        eyebrow: "Types of MVP",
+        title: "Not every MVP has to be an app",
+        lede: "Some assumptions can be tested before anything is built, and we will say so when a lighter test would answer your question first.",
+        cards: [
+          { title: "Landing page MVP", body: "A page that describes the product, with a sign-up or pre-order button, to measure demand before any build." },
+          { title: "Fake door test", body: "A button for a feature that does not exist yet, inside a live product, to count how many people tap it." },
+          { title: "Concierge MVP", body: "The service is delivered by hand to a few customers, so you learn what they value before automating it." },
+          { title: "Wizard of Oz MVP", body: "Customers use a real-looking app while a person does the work behind it, testing the experience before the automation." },
+          { title: "Single-feature MVP", body: "One core feature, built properly and launched to the stores. This is the most common app MVP we build." },
+          { title: "Piecemeal MVP", body: "Proven services for payments, maps, sign-in and messaging stitched together, so the first release ships sooner." },
+        ],
+      },
+      {
+        id: "mvp-mistakes",
+        eyebrow: "Common mistakes",
+        title: "Why MVPs fail, and how we avoid it",
+        cards: [
+          { title: "Too many features", body: "Version one tries to do everything, so it ships late and the results are hard to read. We draw a written MVP line in discovery." },
+          { title: "Minimum taken as low quality", body: "A crashing app tests users' patience, not your idea. MVPs are built to production standard and tested on real devices." },
+          { title: "No success metric", body: "Without an agreed number to watch, every result looks like success. Analytics events are tied to the metrics set in discovery." },
+          { title: "No customer conversations", body: "Building before talking to customers turns an MVP into a guess. We push for interviews or a prototype test first." },
+          { title: "A launch with no audience", body: "Even a great MVP needs its first users. Plan the waiting list, pilot customers or launch partners before release." },
+          { title: "No path to version two", body: "Shortcuts that force a rebuild waste the money the MVP saved. The architecture is planned around your roadmap." },
+        ],
+      },
+    ],
     faqs: [
       {
         q: "What is the difference between an MVP and a prototype?",
@@ -344,8 +510,24 @@ export const specialistServices: SpecialistService[] = [
         a: "We start from the one job users must be able to complete and the assumption that would sink the business if it were wrong. Features that test that assumption go in; everything else is listed for later, with a reason. The result is a written scope with a clear MVP line, so you can see exactly what is included and what was deliberately left out.",
       },
       {
+        q: "Which platform should a startup MVP be built on?",
+        a: "For most startups, iOS and Android from one Flutter or React Native codebase, so the MVP reaches every customer for little more than the cost of one native app. Build for one platform only when your early users clearly sit on it, or when the product depends on device features that need native code. The discovery sprint confirms the choice before anything is quoted.",
+      },
+      {
+        q: "Should my MVP be a mobile app or a web app?",
+        a: "Choose a mobile app when customers need it on the go, or when the idea relies on push notifications, the camera, location or being found in the app stores. If the core job happens at a desk, a web app may test demand sooner. Kurchu builds mobile MVPs with a web admin panel, and will tell you in discovery if a web-first MVP would serve you better.",
+      },
+      {
         q: "Will my MVP need to be rebuilt later?",
         a: "It should not. We build MVPs to production standard — real backend, security, tests and store-approved apps — and plan the architecture around the features on your roadmap, so version two extends the code rather than replacing it. What changes after launch is the product direction, guided by real usage, not the foundations it was built on.",
+      },
+      {
+        q: "What tech stack do you use to build an MVP?",
+        a: "Usually Flutter or React Native for one iOS and Android codebase, with a backend on Firebase, Supabase or a custom Node.js and PostgreSQL API, depending on how much the product will grow. We use proven services for sign-in, payments and notifications, so build time goes on what makes your product different. Native Swift and Kotlin are used where the product needs them.",
+      },
+      {
+        q: "How do you know if an MVP has worked?",
+        a: "By the success metrics agreed in discovery, set before anyone sees the results: for example, the share of sign-ups who complete a first booking, repeat use after four weeks, or pre-orders against a target. The app records the events behind each metric from launch day, so after a few weeks you can decide to iterate, expand or change direction on evidence rather than opinion.",
       },
       {
         q: "Can you help a non-technical founder?",
@@ -415,6 +597,24 @@ export const specialistServices: SpecialistService[] = [
       title: "A fixed quote for your app design",
       lede: "Design-only or design and build, the price follows the scope: the flows, screens and research your product needs. Start with a free discovery call and get a written scope with a fixed price for the first phase.",
     },
+    extras: [
+      {
+        id: "design-only-vs-build",
+        eyebrow: "Design only, or design and build",
+        title: "Two ways to work with our designers",
+        lede: "Both start with the same research, flows and tested prototype. The difference is who builds the app afterwards:",
+        table: {
+          caption: "Design-only engagement vs design and build",
+          headers: ["Compare", "Design only", "Design and build with Kurchu"],
+          rows: [
+            ["What you receive", "Research, flows, a tested prototype and a developer-ready design system", "The same design, then the finished app in the App Store and Google Play"],
+            ["Who builds it", "Your own developers or another team", "The same team that designed it, in overlapping sprints"],
+            ["Handover", "Design files, specs and assets in your own accounts", "Design files and all of the code, in your own accounts"],
+            ["Best for", "Teams with developers, or founders who want accurate build quotes", "Founders who want one team accountable from idea to launch"],
+          ],
+        },
+      },
+    ],
     faqs: [
       {
         q: "What is the difference between UX and UI design?",
@@ -435,6 +635,18 @@ export const specialistServices: SpecialistService[] = [
       {
         q: "Can you redesign an existing app?",
         a: "Yes. We start by reviewing analytics, store reviews and support issues alongside a walkthrough of the current app, then prioritise the flows that cost you the most users. Redesigns usually ship in phases — for example onboarding first, then checkout — so improvements reach customers quickly and each change can be measured, rather than waiting months for a single big release.",
+      },
+      {
+        q: "How many screens does an app design include?",
+        a: "As many as the flows need. We scope design by user journeys, such as sign-up, booking or checkout, rather than a fixed screen count, and list every screen in the written scope so the price is clear. A focused first release usually needs fewer screens than founders expect, because shared components are designed once and reused across the app.",
+      },
+      {
+        q: "Which design tools do you use?",
+        a: "We design in Figma, so you can comment on screens, try the clickable prototype on your own phone and share it with your team. The files, components and design tokens are kept in your own account, and developers, ours or yours, take measurements, assets and specs directly from them, with no separate handover documents to fall out of date.",
+      },
+      {
+        q: "Do you follow Apple's and Google's design guidelines?",
+        a: "Yes. iPhone screens follow Apple's Human Interface Guidelines and Android screens follow Google's Material Design where their conventions matter most: navigation, system controls, typography and gestures. Your brand carries across both, so the app feels distinctly yours while still behaving the way people expect on their own phone.",
       },
     ],
     guides: ["arabic-rtl-app-development-uae", "how-long-does-it-take-to-build-an-mvp", "how-to-choose-an-app-development-company"],

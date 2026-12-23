@@ -7,10 +7,19 @@ export const ukGdprChecklist: BlogPost = {
     "A practical UK GDPR and PECR checklist for founders building a mobile app — from lawful basis and consent to third-party SDKs, retention and user rights.",
   category: "Compliance",
   date: "2026-10-08",
-  readTime: "9 min read",
+  updated: "2026-12-05",
+  readTime: "11 min read",
   image: "/blog/uk-gdpr-checklist.svg",
   imageAlt: "Illustration of a mobile app protected by a shield and a checklist",
-  keywords: ["UK GDPR mobile app", "GDPR app checklist", "PECR app consent", "app privacy UK", "ICO Children's Code"],
+  keywords: [
+    "UK GDPR mobile app",
+    "GDPR app checklist",
+    "PECR app consent",
+    "shopping app SDK consent UK",
+    "third-party SDK consent",
+    "app privacy UK",
+    "ICO Children's Code",
+  ],
   summary:
     "To make a mobile app UK GDPR-compliant, map the personal data it collects, choose a lawful basis for each purpose, collect only what you need, get valid consent for non-essential tracking under PECR, vet every third-party SDK, set retention periods, secure data in transit and at rest, and make access, correction and deletion requests easy to fulfil.",
   takeaways: [
@@ -55,6 +64,38 @@ export const ukGdprChecklist: BlogPost = {
       paragraphs: [
         "In most cases, yes. Under PECR, reading or storing information on a device needs consent unless it is strictly necessary to provide the service the user asked for. Crash reporting may qualify in some setups, but behavioural analytics and advertising SDKs generally do not. Recent UK reforms have introduced limited exemptions for some low-risk analytics, so check the ICO's current guidance before relying on one.",
         "In practice, that means your app should initialise those SDKs only after the user opts in, remember their choice, and make it easy to change later.",
+      ],
+    },
+    {
+      heading: "Which SDKs in a shopping app need consent in the UK?",
+      paragraphs: [
+        "Shopping apps usually carry more third-party SDKs than any other kind of app: payments, analytics, crash reporting, advertising and attribution, often alongside reviews, live chat and recommendations. Under PECR the test for each one is the same — is it strictly necessary for something the customer asked for, such as completing a purchase? If not, it needs the customer's consent before it reads or stores anything on their device.",
+        "How an SDK is configured matters as much as what it is, so treat this table as a starting point for your own review:",
+      ],
+      table: {
+        caption: "Consent for common shopping app SDKs under UK PECR",
+        headers: ["SDK type", "Examples", "Consent needed?"],
+        rows: [
+          ["Payments and checkout", "Stripe, Apple Pay, Google Pay, Klarna, Clearpay", "Usually not, when used only to complete the purchase the customer started"],
+          ["Crash reporting", "Firebase Crashlytics, Sentry", "Sometimes not, if limited to keeping the app working; check the ICO's current guidance"],
+          ["Product analytics", "Firebase Analytics, Mixpanel, Amplitude", "Generally yes; a narrow exemption for some statistical analytics may apply"],
+          ["Advertising and attribution", "Meta SDK, Google Ads, AppsFlyer, Adjust", "Yes, before the SDK starts"],
+          ["Marketing and personalisation", "Braze, Klaviyo, recommendation engines", "Usually yes, when they track behaviour for marketing or profiling"],
+        ],
+      },
+    },
+    {
+      heading: "How should an app hold SDKs back until the user consents?",
+      paragraphs: [
+        "Most consent failures in apps are technical, not legal: the consent screen exists, but the SDKs have already started. Many SDKs begin collecting data as soon as they are initialised, and some log app events automatically unless that is switched off in the app's configuration. In practice:",
+      ],
+      bullets: [
+        "Initialise analytics, advertising and attribution SDKs only after the user opts in, and turn off automatic collection in each SDK's settings.",
+        "Give “Reject” the same weight as “Accept” on the consent screen, with no pre-ticked options.",
+        "Store the user's choice with a timestamp and the version of the consent text they saw.",
+        "Let users change their mind from the app's settings, and stop the affected SDKs when they withdraw.",
+        "On iOS, treat Apple's App Tracking Transparency prompt as an extra step, not a replacement for PECR consent.",
+        "Test it: install the app on a clean device, decline, and confirm with a network inspector that no tracking requests are sent.",
       ],
     },
     {
@@ -104,6 +145,10 @@ export const ukGdprChecklist: BlogPost = {
     {
       q: "Is UK GDPR the same as EU GDPR?",
       a: "They are very similar, because UK GDPR was based on the EU regulation, but they are now separate laws with separate regulators and they can diverge over time. If your app serves users in both the UK and the European Union, you may need to comply with both. In practice, a well-designed privacy approach usually satisfies the core requirements of each.",
+    },
+    {
+      q: "Is Apple's App Tracking Transparency prompt enough for UK consent?",
+      a: "No. Apple's prompt only covers tracking users across other companies' apps and websites, and it is required by Apple's App Store rules, not by UK law. PECR consent is broader: it covers most analytics and advertising SDKs that read or store information on the device, even without cross-app tracking. Most UK apps that track need both, shown in a sensible order.",
     },
     {
       q: "Do I need a Data Protection Impact Assessment for my app?",

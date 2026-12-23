@@ -5,6 +5,8 @@ import { DESIGNS, FEATURES, FOUNDATION, MIN_PRICE, PLATFORMS, formatUsd } from "
 import { ORGANIZATION_ID, faqPageJsonLd } from "@/app/lib/jsonld";
 import { buildMetadata } from "@/app/lib/metadata";
 import { siteConfig } from "@/app/lib/site-config";
+import type { ExtraSection } from "@/app/lib/extra-sections";
+import { ExtraSections } from "@/app/premium-app-development/components/ExtraSections";
 import { Faq } from "@/app/premium-app-development/components/Faq";
 import { FinalCta } from "@/app/premium-app-development/components/FinalCta";
 import { IdeaEstimator } from "@/app/premium-app-development/components/IdeaEstimator";
@@ -15,12 +17,28 @@ import { SectionHead, rv } from "@/app/premium-app-development/components/ui";
 const PATH = "/app-cost-estimator";
 
 export const metadata = buildMetadata({
-  title: "AI App Cost Estimator: Price Your App Idea | Kurchu",
-  description: `Describe your app idea and get an improved plan, a feature list, launch advice and an estimated price from Kurchu's pricing table — apps from ${formatUsd(MIN_PRICE)}.`,
+  title: "Free App Cost Calculator & AI Estimator | Kurchu",
+  description: `Free app cost calculator: describe your idea and get a feature list, launch advice and a price from our published table. Apps from ${formatUsd(MIN_PRICE)}.`,
   path: PATH,
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+/** For "how do you know how much an app costs": the levers the calculator prices. */
+const costDrivers: ExtraSection = {
+  id: "cost-drivers",
+  eyebrow: "What drives the price",
+  title: "What changes the cost of an app?",
+  lede: "Every app cost calculator, ours included, adds up the same few levers. Knowing them helps you read any quote:",
+  cards: [
+    { title: "Features", body: "Each feature, such as booking, payments or chat, adds a set amount. The feature list is the biggest driver of cost." },
+    { title: "Platforms", body: "One codebase for iOS and Android costs far less than two native apps; a single platform costs less again." },
+    { title: "Design", body: "A ready-made design system is the fastest route. A fully custom design adds research, concepts and more screens." },
+    { title: "User roles", body: "Customers, staff, drivers and admins each need their own screens and permissions, which multiplies the work." },
+    { title: "Integrations", body: "Connecting to a CRM, ERP, POS or another existing system adds cost that depends on how good its API is." },
+    { title: "Regulated data", body: "Health, financial or children's data needs extra security, consent flows and documentation." },
+  ],
+};
+
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 const steps = [
   {
@@ -41,6 +59,18 @@ const faqs = [
   {
     q: "How accurate is the estimate?",
     a: "It is an indicative range based on our own feature prices, for the features the estimator selects. Real projects differ in detail — integrations, content and edge cases — so the final figure comes from a written scope after a short discovery call. The estimate gives you a realistic starting point for budgeting.",
+  },
+  {
+    q: "How do you work out how much an app costs?",
+    a: "List the features the first release needs, decide which platforms it must run on and whether it needs a custom design, then price each of those from a feature table. That is exactly what this calculator does, using the same table we quote from. Integrations, extra user roles and regulated data are the usual reasons a real project costs more.",
+  },
+  {
+    q: "Is the app cost calculator free?",
+    a: "Yes. There is no sign-up and no charge, and your estimate appears in about ten seconds. Nothing reaches our team unless you choose to send it with your name and email, and you can run as many versions of your idea as you like, changing the platform or design to see how the price moves.",
+  },
+  {
+    q: "What does the estimate not include?",
+    a: "The estimate covers designing and building the app. Running costs are separate and shown alongside it: hosting, the Apple and Google developer accounts, and paid services such as SMS, maps or AI usage. Updates after launch are also separate, because every new iOS and Android version brings changes that apps need to keep up with.",
   },
   {
     q: "Is this a quote?",
@@ -80,7 +110,7 @@ export default function AppCostEstimatorPage() {
         lines={["Describe your idea.", "Get features, advice", <em key="em">and a price.</em>]}
         lede="Tell us what you want to build. In about ten seconds you get a sharper version of your idea, the features your first release needs, practical advice and an estimated price from our own pricing table."
         meta={["Free, no sign-up", "Answer in about 10 seconds", `Apps from ${formatUsd(MIN_PRICE)}`]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "#estimator", label: "Estimate my app" }}
       />
 
@@ -175,6 +205,8 @@ export default function AppCostEstimatorPage() {
           </div>
         </div>
       </section>
+
+      <ExtraSections sections={[costDrivers]} />
 
       <Faq
         items={faqs}

@@ -17,7 +17,7 @@ export const metadata = buildMetadata({
   languages: regionLanguageAlternates(),
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function LocationsPage() {
   return (
@@ -28,7 +28,7 @@ export default function LocationsPage() {
         lines={["Mobile apps", "for the UK, USA,", <em key="em">Canada and the UAE.</em>]}
         lede="One senior team in Lahore, working with founders and operators in four markets. Each market page covers the privacy law, payment providers, languages and working hours we plan your product around."
         meta={["United Kingdom · United States", "Canada · United Arab Emirates", "One team, every market"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/services", label: "Our services" }}
         pageType="CollectionPage"
       />

@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
   path: "/work",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function WorkPage() {
   return (
@@ -26,7 +26,7 @@ export default function WorkPage() {
         lines={["Products with", "their own identity,", <em key="em">built to last.</em>]}
         lede="Concept case studies across fintech, healthcare, mobility and commerce — each with its own brand, its own constraints and its own definition of done. Full client case studies are shared under NDA on request."
         meta={["Fintech · Health · Mobility · Commerce", "iOS, Android & cross-platform", "Client case studies under NDA"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/process", label: "How we work" }}
       />
       <Work />

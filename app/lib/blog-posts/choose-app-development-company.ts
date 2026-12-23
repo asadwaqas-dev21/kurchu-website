@@ -118,6 +118,7 @@ export const chooseAppDevelopmentCompany: BlogPost = {
     },
   ],
   relatedLinks: [
+    { href: "/blog/mobile-apps-for-business", label: "Does your business need a mobile app?" },
     { href: "/process", label: "How we run projects, stage by stage" },
     { href: "/mobile-app-development", label: "Custom mobile app development services" },
     { href: "/services", label: "Ways to work with Kurchu" },

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="750" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#eaf5ff"/>
+      <stop offset="1" stop-color="#c7e4fb"/>
+    </linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#1e8fe0"/>
+      <stop offset="1" stop-color="#0b3f78"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-20%" width="160%" height="150%">
+      <feDropShadow dx="0" dy="24" stdDeviation="26" flood-color="#0b3f78" flood-opacity=".28"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <circle cx="600" cy="375" r="300" fill="#fff" opacity=".5"/>
+  <!-- phone -->
+  <g filter="url(#sh)">
+    <rect x="475" y="135" width="250" height="480" rx="44" fill="#0b1220"/>
+    <rect x="489" y="149" width="222" height="452" rx="34" fill="url(#scr)"/>
+  </g>
+  <rect x="560" y="165" width="80" height="20" rx="10" fill="#0b1220"/>
+  <!-- in-app: feed -->
+  <circle cx="530" cy="225" r="16" fill="#fff"/>
+  <path d="M556 218h80M556 236h50" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+  <rect x="512" y="255" width="176" height="150" rx="18" fill="#fff" fill-opacity=".92"/>
+  <circle cx="560" cy="305" r="20" fill="#1e8fe0" fill-opacity=".35"/>
+  <path d="M512 380l50-46 34 30 40-40 52 50v13a18 18 0 0 1-18 18H530a18 18 0 0 1-18-18z" fill="#1e8fe0" fill-opacity=".55"/>
+  <path d="M530 432c0-8 12-12 15-3 3-9 15-5 15 3 0 9-15 17-15 17s-15-8-15-17z" fill="#ff5a7a"/>
+  <path d="M580 428h96" stroke="#fff" stroke-opacity=".6" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="530" cy="485" r="16" fill="#fff"/>
+  <path d="M556 478h80M556 496h50" stroke="#fff" stroke-opacity=".7" stroke-width="8" stroke-linecap="round"/>
+  <rect x="512" y="520" width="176" height="64" rx="16" fill="#fff" fill-opacity=".3"/>
+  <!-- badges -->
+  <g filter="url(#sh)">
+    <circle cx="300" cy="230" r="58" fill="#fff"/>
+    <circle cx="260" cy="485" r="62" fill="#fff"/>
+    <circle cx="905" cy="225" r="62" fill="#fff"/>
+    <circle cx="945" cy="485" r="58" fill="#fff"/>
+  </g>
+  <!-- heart: likes -->
+  <path d="M276 222c0-17 24-24 24-6 0-18 24-11 24 6 0 18-24 32-24 32s-24-14-24-32z" fill="#ff5a7a"/>
+  <!-- profiles -->
+  <circle cx="240" cy="470" r="16" fill="#1e8fe0"/>
+  <path d="M212 520a28 28 0 0 1 56 0z" fill="#1e8fe0"/>
+  <circle cx="282" cy="476" r="13" fill="#0b1220" fill-opacity=".45"/>
+  <path d="M262 520a21 21 0 0 1 42 0z" fill="#0b1220" fill-opacity=".45"/>
+  <!-- chat bubble -->
+  <path d="M875 200h60a12 12 0 0 1 12 12v30a12 12 0 0 1-12 12h-36l-18 14v-14h-6a12 12 0 0 1-12-12v-30a12 12 0 0 1 12-12z" fill="#1e8fe0"/>
+  <circle cx="888" cy="227" r="5" fill="#fff"/><circle cx="905" cy="227" r="5" fill="#fff"/><circle cx="922" cy="227" r="5" fill="#fff"/>
+  <!-- shield: moderation and safety -->
+  <path d="M945 452l30 11v22c0 20-14 32-30 38-16-6-30-18-30-38v-22z" fill="#1e8fe0"/>
+  <path d="M932 486l9 9 17-17" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M358 230C420 230 440 255 475 265M843 225C790 230 750 250 725 270M725 480C800 485 850 485 887 485M322 485C390 485 430 480 475 470" stroke="#1e8fe0" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 16"/>
+</svg>

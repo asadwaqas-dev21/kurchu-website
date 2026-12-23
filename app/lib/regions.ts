@@ -9,6 +9,7 @@
  *  describe how Kurchu works (call hours, invoicing currency) are business
  *  commitments — confirm them before publishing.
  * ──────────────────────────────────────────────*/
+import { PRICE_EXAMPLES, PRICE_SCOPE } from "./pricing-copy";
 
 export type Region = {
   slug: string;
@@ -105,6 +106,14 @@ export const regions: Region[] = [
       {
         q: "Can you take over an app built by another UK agency?",
         a: "Yes. We start with a fixed-price, two-week audit of the code, architecture, infrastructure and user experience, then give you a prioritised report of what to keep, fix or rebuild. We favour incremental improvement over risky rewrites, so your app keeps serving customers throughout. Access to repositories, store accounts and cloud services is transferred into your own accounts as part of the handover.",
+      },
+      {
+        q: "How much does app development cost in the UK?",
+        a: `With Kurchu, ${PRICE_SCOPE}. ${PRICE_EXAMPLES} UK proposals are priced in GBP, with a written scope and a fixed price for each phase agreed before work starts, so the figure you approve is the figure you pay. The free AI estimator prices your own idea in about ten seconds.`,
+      },
+      {
+        q: "Do you only work with London businesses?",
+        a: "No. We work remotely, so a business in Leeds, Bristol, Glasgow, Cardiff, Belfast or a smaller town gets the same team, call times and process as one in London. Our pages for London, Manchester, Birmingham and Edinburgh cover local sectors and integrations, and every UK project is priced in GBP and run inside UK business hours.",
       },
     ],
   },
@@ -243,6 +252,14 @@ export const regions: Region[] = [
         q: "How do you work across Toronto and Vancouver time zones?",
         a: "Lahore is nine to ten hours ahead of Eastern time and twelve to thirteen hours ahead of Pacific time, depending on daylight saving. For teams spread across both coasts, we schedule calls in the Pacific morning, which is midday in Toronto and our evening. Written updates and fresh builds arrive overnight, so both offices start their day with something new to review.",
       },
+      {
+        q: "How much does app development cost in Canada?",
+        a: `With Kurchu, ${PRICE_SCOPE}. ${PRICE_EXAMPLES} Canadian proposals are priced in CAD, with a written scope and a fixed price for each phase agreed before work starts. A bilingual English–French app adds professional translation and a second round of testing, so we price French as its own line item rather than leaving it as a surprise.`,
+      },
+      {
+        q: "Do you work with businesses outside Toronto, Vancouver, Montreal and Calgary?",
+        a: "Yes. We work remotely, so a business in Ottawa, Edmonton, Winnipeg, Halifax, Quebec City or a smaller town gets the same team, process and English–French support as one in Toronto. Calls are booked in your morning, whichever Canadian time zone you are in, proposals are priced in CAD, and you install a working test build on your own phone every week or two.",
+      },
     ],
   },
   {
@@ -310,6 +327,14 @@ export const regions: Region[] = [
       {
         q: "Can you take over an app built by another UAE agency?",
         a: "Yes. We begin with a fixed-price, two-week audit of the code, architecture, hosting and user experience, including how well Arabic and right-to-left layouts actually work. You receive a prioritised plan of what to keep, fix or rebuild. We favour incremental improvement over risky rewrites, and all repositories, store listings and cloud accounts are moved into your own ownership during the handover.",
+      },
+      {
+        q: "How much does app development cost in the UAE?",
+        a: `With Kurchu, ${PRICE_SCOPE}. ${PRICE_EXAMPLES} UAE proposals are priced in AED or USD, with a fixed price for each phase agreed before work starts. Arabic and right-to-left layouts are planned in from the first wireframe, not added as a costly rework later, and local gateways or Tabby and Tamara are priced as separate line items.`,
+      },
+      {
+        q: "Do you work with businesses outside Dubai and Abu Dhabi?",
+        a: "Yes. We work remotely, so a business in Sharjah, Ajman, Ras Al Khaimah, Fujairah or Al Ain gets the same team and process as one in Dubai. With only one hour between Lahore and the UAE, our working days overlap almost completely, so calls, design reviews and quick questions happen live. Proposals are priced in AED or USD, and you own all of the code.",
       },
     ],
   },

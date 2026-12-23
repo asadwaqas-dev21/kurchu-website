@@ -2,7 +2,7 @@ import type { BlogPost } from "../blog";
 
 export const flutterVsReactNative: BlogPost = {
   slug: "flutter-vs-react-native",
-  title: "Flutter vs React Native: which should you choose in 2026?",
+  title: "Flutter vs React Native: which should you choose?",
   excerpt:
     "Both build iOS and Android apps from one codebase. We compare performance, design control, hiring and long-term maintenance to help you choose.",
   category: "Technology",

@@ -56,7 +56,14 @@ export const cities: City[] = [
     slug: "london",
     name: "London",
     region: "uk",
-    keywords: [...searchTerms("London"), "fintech app developers London"],
+    keywords: [
+      ...searchTerms("London"),
+      "mobile app company London",
+      "online ordering app development London",
+      "fintech app developers London",
+      "app developers Croydon",
+      "app development Wandsworth",
+    ],
     seo: {
       title: "App Development Company in London | iOS & Android | Kurchu",
       description:
@@ -72,13 +79,14 @@ export const cities: City[] = [
       callWindow: "Calls, demos and stand-ups are booked between 9:00 and 17:00 London time.",
     },
     context:
-      "London is Europe's largest fintech hub and home to the UK's banks, insurers and retail headquarters, so apps built here are often regulated, payment-heavy and judged against polished consumer products from launch day.",
+      "London is Europe's largest fintech hub and home to the UK's banks, insurers and retail headquarters, so apps built here are often regulated, payment-heavy and judged against polished consumer products from launch day. Beyond the City and Canary Wharf, boroughs such as Croydon, Wandsworth and Camden are full of restaurants, salons, clinics and trades that want customers to order and book directly instead of through commission-charging marketplaces.",
     answer:
       "Kurchu Software Solutions builds iOS, Android and Flutter apps for London businesses from Lahore, Pakistan, four to five hours ahead of the UK. Most London products are fintech, retail or professional-services apps, so UK GDPR, FCA Consumer Duty and Open Banking are planned in from the first sprint, proposals are priced in GBP, and the client owns every line of code.",
     appIdeas: [
       { title: "Open Banking money app", desc: "Account aggregation, budgeting and account-to-account payments through an FCA-authorised provider, with strong customer authentication built in." },
-      { title: "Restaurant ordering and loyalty", plan: "food-delivery-app", desc: "Order-ahead, table booking and points for multi-site hospitality groups, with Apple Pay checkout in a couple of taps." },
+      { title: "Online ordering and loyalty app", plan: "food-delivery-app", desc: "Direct ordering for collection and delivery, table booking and points for restaurants and multi-site groups, with Apple Pay checkout in a couple of taps." },
       { title: "Tenant and lettings app", plan: "real-estate-app", desc: "Viewings, maintenance requests with photos, rent reminders and documents in one place for agents and their tenants." },
+      { title: "Salon and clinic booking app", plan: "salon-booking-app", desc: "Online booking, deposits, reminders that cut no-shows and one-tap rebooking for salons, barbers and private clinics." },
     ],
     sectors: ["Fintech, banking and insurtech", "Retail, e-commerce and hospitality", "Property and proptech", "Professional and B2B services"],
     rules: [
@@ -104,6 +112,22 @@ export const cities: City[] = [
       {
         q: "Can you build an Open Banking app for a London fintech?",
         a: "Yes. We integrate FCA-authorised Open Banking providers for account data and account-to-account payments rather than connecting to banks directly, which keeps your regulatory scope smaller. Journeys are designed with Consumer Duty in mind: clear pricing, plain-language disclosures, strong customer authentication and full audit trails. Regulatory approval stays with your firm and its compliance advisers.",
+      },
+      {
+        q: "Do you build online ordering apps for London restaurants?",
+        a: "Yes. Restaurants, takeaways, cafés and dark kitchens across London use their own ordering app so regular customers order direct rather than through a marketplace that takes commission. A typical first release includes a menu with options, collection and delivery slots, Apple Pay and Google Pay checkout, order tracking and loyalty points, plus a dashboard for the kitchen. It runs alongside the marketplaces you already use.",
+      },
+      {
+        q: "How long does it take to build an app for a London business?",
+        a: `A focused first release usually reaches the App Store and Google Play in ${MVP_WEEKS}. An ordering or booking app sits at the shorter end; a fintech app with Open Banking, strong customer authentication and compliance review takes longer, because those steps are tested carefully rather than rushed. You install a working test build on your own phone every week or two, so progress is always visible.`,
+      },
+      {
+        q: "Do you work with businesses across Greater London, such as Croydon and Wandsworth?",
+        a: "Yes. Because we work remotely, a business in Croydon, Wandsworth, Camden, Canary Wharf or the outer boroughs gets exactly the same team, call times and process as one in the City. Calls and demos run in London business hours, proposals are priced in GBP, and you install a working test build on your own phone every week or two, so nothing depends on meeting in person.",
+      },
+      {
+        q: "Can you work with our in-house team or take over an existing app?",
+        a: "Yes, both. Many London companies have product managers or engineers in-house and need extra senior capacity, so we join your repositories, tools and stand-ups. If an app built by another agency has stalled or fails store review, we start with a short audit of the code and infrastructure and give you a written fix, modernise or rebuild recommendation, with costs, before larger work begins.",
       },
     ],
   },
@@ -179,7 +203,13 @@ export const cities: City[] = [
     slug: "birmingham",
     name: "Birmingham",
     region: "uk",
-    keywords: [...searchTerms("Birmingham"), "app development West Midlands", "field service app development Birmingham"],
+    keywords: [
+      ...searchTerms("Birmingham"),
+      "app development West Midlands",
+      "app development Solihull",
+      "app developers Coventry",
+      "field service app development Birmingham",
+    ],
     seo: {
       title: "App Development in Birmingham & West Midlands | Kurchu",
       description:
@@ -195,12 +225,12 @@ export const cities: City[] = [
       callWindow: "Calls, demos and stand-ups are booked between 9:00 and 17:00 UK time.",
     },
     context:
-      "Birmingham is the UK's second-largest city and the centre of the West Midlands' manufacturing and automotive supply chain, with a large professional and financial services sector and one of Europe's youngest populations.",
+      "Birmingham is the UK's second-largest city and the centre of the West Midlands' manufacturing and automotive supply chain, with a large professional and financial services sector and one of Europe's youngest populations. Around it, Solihull, Coventry, Wolverhampton and the Black Country add automotive engineering, advanced manufacturing and some of the UK's busiest logistics hubs.",
     answer:
       "Kurchu Software Solutions builds customer, booking, field-service and operations apps for Birmingham and West Midlands businesses, working remotely from Lahore, Pakistan. Field apps are offline-first, connect to ERPs such as SAP Business One or Microsoft Dynamics and to Xero or Sage, and are built to UK GDPR — with proposals in GBP and full code ownership.",
     appIdeas: [
       { title: "Field-service job app", desc: "Job sheets, checklists, photos and customer signatures that work without signal and sync back to the office automatically." },
-      { title: "Warehouse and stock app", desc: "Barcode and QR scanning for goods-in, picking and stock counts on ordinary phones or rugged scanners." },
+      { title: "Stock and purchasing app", desc: "Barcode scanning for goods-in, picking and stock counts, plus purchase requests and approvals synced with your ERP." },
       { title: "Apprentice training app", desc: "Course modules, sign-offs and evidence uploads for apprentices and assessors, with progress dashboards for managers." },
       { title: "Local services booking app", plan: "cleaning-service-app", desc: "Online booking, deposits, reminders and staff schedules for cleaning companies, salons and trades across the West Midlands." },
     ],
@@ -240,6 +270,18 @@ export const cities: City[] = [
       {
         q: "Can the app connect to our ERP or accounting system?",
         a: "Usually, yes. We have patterns for SAP Business One, Microsoft Dynamics, Xero and Sage, and can work with most systems that offer an API or a reliable export. The app talks to a small back end of ours that handles the integration, so a change in your ERP never breaks the app on people's phones. We confirm what your system supports during discovery, before quoting.",
+      },
+      {
+        q: "Do you work with businesses in Solihull, Coventry and Wolverhampton?",
+        a: "Yes. We work remotely, so a business in Solihull, Coventry, Wolverhampton, Walsall or anywhere in the West Midlands gets the same team, call times and process as one in central Birmingham. Calls run in UK business hours, proposals are in GBP, and you review a working test build on your own phone every week or two, with recorded walkthroughs for field and warehouse apps.",
+      },
+      {
+        q: "Can you take over an app another developer built?",
+        a: "Yes. If an app built by a previous agency or freelancer has stalled, crashes or no longer passes store review, we start with a short audit of the code, backend and store accounts. You then get a written recommendation, to fix, gradually modernise or rebuild, with the cost of each option, before any larger work begins. You keep full ownership of everything throughout.",
+      },
+      {
+        q: "Do you support the app after launch?",
+        a: "Yes. After launch we watch crash reports and analytics, fix what matters and keep the app compatible with each new iOS and Android release. Ongoing work can continue in fixed-price phases or with a dedicated team on a monthly basis, and because you own the code and accounts, you are never locked in if you later move support in-house.",
       },
     ],
   },
@@ -363,7 +405,12 @@ export const cities: City[] = [
     slug: "san-francisco",
     name: "San Francisco",
     region: "usa",
-    keywords: [...searchTerms("San Francisco"), "app developers Bay Area", "AI app development San Francisco"],
+    keywords: [
+      ...searchTerms("San Francisco"),
+      "app developers Bay Area",
+      "mobile app development Bay Area",
+      "AI app development San Francisco",
+    ],
     seo: {
       title: "San Francisco App Development | Bay Area Startups | Kurchu",
       description:
@@ -386,6 +433,7 @@ export const cities: City[] = [
       { title: "AI assistant MVP", desc: "A chat or voice assistant grounded in your own content, with cost caps, fallbacks and evaluation tests from the first release." },
       { title: "Two-sided marketplace MVP", plan: "buy-sell-marketplace-app", desc: "Listings, search, booking and payouts with Stripe Connect, scoped to prove one core metric before your raise." },
       { title: "Digital health app", plan: "doctor-appointment-app", desc: "Symptom tracking, care plans and clinician messaging on HIPAA-aware architecture with a signed BAA from the host." },
+      { title: "SaaS companion app", desc: "A mobile companion to your web product: notifications, approvals and key dashboards, using your existing API and sign-in." },
     ],
     sectors: ["AI and SaaS startups", "Consumer and marketplace apps", "Digital health", "Climate and mobility"],
     rules: [
@@ -416,13 +464,31 @@ export const cities: City[] = [
         q: "Can you get an MVP ready before our next fundraise?",
         a: `Most MVPs take ${MVP_WEEKS} to reach the stores, depending on the app type. If a raise is planned, we work back from the date: the first installable build arrives early, analytics are in from the first release, and the scope is cut to what proves your core metric. Investors see a live product with real usage data, not a prototype.`,
       },
+      {
+        q: "Do you work with startups in Oakland, San Jose and the rest of the Bay Area?",
+        a: "Yes. We work remotely, so a startup in Oakland, San Jose, Palo Alto or anywhere in the Bay Area gets the same team, morning calls and overnight builds as one in San Francisco. Proposals are in USD with a fixed price per phase, and you review an installable build on your own phone every week or two.",
+      },
+      {
+        q: "Can you work alongside our in-house engineers?",
+        a: "Yes. A common setup is for us to own the mobile apps while your team owns the backend and web product, working in your repositories, with pull requests, code review and a shared sprint board. We follow your conventions and document as we go, so your engineers can take over any part of the app whenever they choose.",
+      },
+      {
+        q: "Should our MVP launch on iOS first?",
+        a: "Only if your early users are clearly on iPhone, which is common for some consumer and B2B products in the Bay Area. Otherwise one Flutter or React Native codebase launches iOS and Android together for little more effort, so you learn from both audiences at once. We check your target users' devices in discovery before recommending either route.",
+      },
     ],
   },
   {
     slug: "austin",
     name: "Austin",
     region: "usa",
-    keywords: [...searchTerms("Austin"), "app developers Texas"],
+    keywords: [
+      ...searchTerms("Austin"),
+      "app developers Texas",
+      "cross-platform app development Austin",
+      "fintech app development Austin",
+      "app development Round Rock",
+    ],
     seo: {
       title: "App Development Company in Austin, Texas | Kurchu",
       description:
@@ -445,6 +511,7 @@ export const cities: City[] = [
       { title: "Fitness and lifestyle subscription app", plan: "fitness-coaching-app", desc: "Workouts, habit tracking and community features with App Store and Google Play subscriptions and Apple Health or Health Connect sync." },
       { title: "Home-services booking app", plan: "cleaning-service-app", desc: "Instant quotes, scheduling, live technician tracking and card-on-file payments for cleaning, repair and outdoor services." },
       { title: "Energy site inspection app", desc: "Offline inspection forms, GPS-tagged photos and defect reports for crews working across rural Texas." },
+      { title: "Fintech and payments app", desc: "Bank linking with Plaid, card payments and spending insights, with secure storage and the audit trails banking partners expect." },
     ],
     sectors: ["Startups and SaaS", "Consumer and lifestyle apps", "Health tech", "Energy and field services"],
     rules: [
@@ -471,6 +538,18 @@ export const cities: City[] = [
       {
         q: "Our app uses face or fingerprint login. Is that a problem in Texas?",
         a: "Using the phone's built-in Face ID, Touch ID or Android biometrics is low risk: the biometric stays on the device and the app only receives a yes or no. Capturing faces, fingerprints or voiceprints yourself is different — Texas's CUBI law requires informing users and getting consent first, and limits how long the data is kept. We design for the on-device approach wherever it works.",
+      },
+      {
+        q: "Do you work with businesses in Round Rock, Cedar Park and the rest of Central Texas?",
+        a: "Yes. We work remotely, so a business in Round Rock, Cedar Park, Georgetown, San Marcos or anywhere in Central Texas gets the same team, morning calls and process as one in downtown Austin. Proposals are in USD with a fixed price per phase, and you install a working test build on your own phone every week or two.",
+      },
+      {
+        q: "Do you build fintech apps for Austin startups?",
+        a: "Yes. We build the app and its backend: bank linking through Plaid, card payments, identity checks through a verification provider, secure storage and audit logs. Licensing and regulatory responsibility stay with you and your banking or payments partner, and we build to their technical and security requirements, which they usually review before launch.",
+      },
+      {
+        q: "Should we build a native iOS app or a cross-platform app?",
+        a: "If your customers use both iPhone and Android, one Flutter or React Native codebase usually reaches both for much less than two native apps. Native Swift is worth it when the product depends on Apple-only features such as widgets, Live Activities or Apple Watch, or when your users are almost all on iPhone. We recommend one in discovery, with the reasons in writing.",
       },
     ],
   },

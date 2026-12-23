@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
   path: "/app-ideas",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 const cards = appIdeas.map((idea) => {
   const mvp = priceFor(
@@ -52,7 +52,7 @@ export default function AppIdeasPage() {
         lines={["What would your", "app need — and", <em key="em">what would it cost?</em>]}
         lede="Popular app types, planned out: the features each one needs, what to build first, estimated cost and timeline, and wireframes you can fit to your budget."
         meta={[`${appIdeas.length} app types`, `MVPs from ${formatUsd(cheapest)}`, "Wireframes & budget planner"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/app-cost-estimator", label: "Estimate my own idea" }}
         pageType="CollectionPage"
       />

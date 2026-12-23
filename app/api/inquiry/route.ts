@@ -1,4 +1,5 @@
 import { enquirySubject, enquiryText, type EnquiryFields } from "@/app/lib/enquiry";
+import { RATE_LIMITS, clientIp, isSameOrigin, takeRateLimit } from "@/app/lib/request-guard";
 import { siteConfig } from "@/app/lib/site-config";
 
 /**
@@ -11,17 +12,6 @@ import { siteConfig } from "@/app/lib/site-config";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const LIMITS = { name: 100, email: 200, company: 150, details: 5000, answer: 200 };
-
-// Basic per-instance rate limit: 5 enquiries per IP per 10 minutes.
-const WINDOW_MS = 10 * 60 * 1000;
-const hits = new Map<string, number[]>();
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  recent.push(now);
-  hits.set(ip, recent);
-  return recent.length > 5;
-}
 
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
@@ -46,6 +36,10 @@ function parse(body: Record<string, unknown>): EnquiryFields | null {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOrigin(request)) {
+    return Response.json({ ok: false, error: "Forbidden." }, { status: 403 });
+  }
+
   let body: Record<string, unknown>;
   try {
     body = await request.json();
@@ -56,8 +50,7 @@ export async function POST(request: Request) {
   // Honeypot: bots fill the hidden "website" field; pretend success and drop it.
   if (clean(body.website, 200)) return Response.json({ ok: true });
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-  if (rateLimited(ip)) {
+  if (!takeRateLimit(`inquiry:${clientIp(request)}`, RATE_LIMITS.inquiry)) {
     return Response.json({ ok: false, error: "Too many enquiries — please try again shortly." }, { status: 429 });
   }
 

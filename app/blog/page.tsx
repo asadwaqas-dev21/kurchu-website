@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
   path: "/blog",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function BlogPage() {
   const [featured, ...rest] = postsByDate();
@@ -42,7 +42,7 @@ export default function BlogPage() {
         lines={["Practical guides", "for building apps", <em key="em">worth keeping.</em>]}
         lede="Plain-language advice on planning, costing and building mobile apps — written by the team that designs and ships them, not by a content agency."
         meta={[`${rest.length + 1} in-depth guides`, "Written by the people who build", "No sign-up, no gated content"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "#articles", label: "Read the guides" }}
         pageType="CollectionPage"
       />

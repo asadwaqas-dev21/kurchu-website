@@ -25,7 +25,7 @@ export const metadata = buildMetadata({
   path: "/services",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function ServicesPage() {
   return (
@@ -37,7 +37,7 @@ export default function ServicesPage() {
         lines={["Every service,", "from first sketch", <em key="em">to store.</em>]}
         lede="Product strategy, UX/UI design, iOS and Android engineering, backend, quality engineering and launch — planned, designed and built by the same accountable team."
         meta={["Six disciplines, one team", "Fixed scope per phase", "You own 100% of the code"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/mobile-app-development", label: "Mobile app development in detail" }}
         pageType="CollectionPage"
       />

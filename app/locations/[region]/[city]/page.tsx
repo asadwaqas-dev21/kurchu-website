@@ -32,7 +32,7 @@ export async function generateMetadata(props: PageProps<"/locations/[region]/[ci
   });
 }
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default async function CityPage(props: PageProps<"/locations/[region]/[city]">) {
   const { region: regionSlug, city: citySlug } = await props.params;
@@ -51,7 +51,7 @@ export default async function CityPage(props: PageProps<"/locations/[region]/[ci
         lines={["Mobile app", "development for", <em key="em">{city.name} businesses.</em>]}
         lede={city.hero.lede}
         meta={city.hero.meta}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/work", label: "See selected work" }}
         lang={region.hreflang}
       />

@@ -37,6 +37,30 @@ const SEO_PASS = "2026-10-16";
 /** Audit pass: pricing aligned to the price table, new titles on these pages. */
 const AUDIT_PASS = "2026-10-30";
 const CITIES_UPDATED_IN_AUDIT = new Set(["birmingham", "manchester", "san-francisco"]);
+/**
+ * Content refreshes from Search Console data and competitor research: path → date of the change.
+ * Add a page here when its content changes substantively; it overrides the page's default date.
+ */
+const CONTENT_REFRESHES: Record<string, string> = {
+  "/services/mvp-app-development": "2026-12-05",
+  "/locations/uk/birmingham": "2026-12-05",
+  "/locations/usa/austin": "2026-12-06",
+  "/locations/usa/san-francisco": "2026-12-06",
+  "/locations/uk": "2026-12-06",
+  "/app-cost-estimator": "2026-12-06",
+  "/services/ios-app-development": "2026-12-06",
+  "/services/mobile-app-design": "2026-12-06",
+  "/app-ideas/cleaning-service-app": "2026-12-06",
+  "/app-ideas/food-delivery-app": "2026-12-06",
+  "/app-ideas/salon-booking-app": "2026-12-06",
+  "/app-ideas/tailor-shop-app": "2026-12-06",
+  "/locations/uk/london": "2026-12-06",
+  "/locations/canada": "2026-12-06",
+  "/locations/uae": "2026-12-06",
+  "/services/android-app-development": "2026-12-06",
+  "/services/cross-platform-app-development": "2026-12-06",
+};
+const refreshed = (path: string, fallback?: string) => CONTENT_REFRESHES[path] ?? fallback;
 const LEGAL_UPDATED = "2026-10-08";
 const latestPostDate = posts.map((post) => post.date).sort().at(-1);
 
@@ -51,11 +75,11 @@ export const routes: SiteRoute[] = [
     path: service.path,
     name: service.short,
     parent: "/mobile-app-development",
-    lastModified: SPECIALIST_SERVICES_ADDED,
+    lastModified: refreshed(service.path, SPECIALIST_SERVICES_ADDED),
     priority: 0.8,
   })),
   { path: "/pricing", name: "Pricing", parent: "/services", lastModified: AUDIT_PASS, priority: 0.7 },
-  { path: "/app-cost-estimator", name: "App Cost Estimator", parent: "/pricing", lastModified: ESTIMATOR_ADDED, priority: 0.8 },
+  { path: "/app-cost-estimator", name: "App Cost Estimator", parent: "/pricing", lastModified: refreshed("/app-cost-estimator", ESTIMATOR_ADDED), priority: 0.8 },
 
   // App Ideas Library: one static page per app type.
   { path: "/app-ideas", name: "App Ideas", parent: "/", lastModified: APP_IDEAS_ADDED, priority: 0.8 },
@@ -63,7 +87,7 @@ export const routes: SiteRoute[] = [
     path: appIdeaPath(idea),
     name: idea.name,
     parent: "/app-ideas",
-    lastModified: APP_IDEAS_ADDED,
+    lastModified: refreshed(appIdeaPath(idea), APP_IDEAS_ADDED),
     priority: 0.7,
   })),
 
@@ -73,7 +97,7 @@ export const routes: SiteRoute[] = [
     path: regionPath(region),
     name: region.name,
     parent: "/locations",
-    lastModified: SEO_PASS,
+    lastModified: refreshed(regionPath(region), SEO_PASS),
     priority: 0.8,
     languages: regionLanguageAlternates(),
   })),
@@ -82,7 +106,7 @@ export const routes: SiteRoute[] = [
     path: cityPath(city),
     name: city.name,
     parent: `/locations/${city.region}`,
-    lastModified: CITIES_UPDATED_IN_AUDIT.has(city.slug) ? AUDIT_PASS : SEO_PASS,
+    lastModified: refreshed(cityPath(city), CITIES_UPDATED_IN_AUDIT.has(city.slug) ? AUDIT_PASS : SEO_PASS),
     priority: 0.7,
   })),
 

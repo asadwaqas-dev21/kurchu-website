@@ -11,7 +11,7 @@ export const metadata = buildMetadata({
   path: "/terms",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default function TermsPage() {
   return (

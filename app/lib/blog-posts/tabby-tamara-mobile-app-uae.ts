@@ -9,7 +9,8 @@ export const tabbyTamaraMobileAppUae: BlogPost = {
   metaDescription: "How to add Tabby and Tamara buy-now-pay-later to an iOS, Android, Flutter or React Native app: payment flow, SDKs, UAE ID checks and go-live tests.",
   category: "Payments",
   date: "2026-10-15",
-  readTime: "9 min read",
+  updated: "2026-12-05",
+  readTime: "10 min read",
   image: "/blog/tabby-tamara-bnpl.svg",
   imageAlt: "Illustration of a phone checkout splitting a payment into four instalments",
   keywords: [
@@ -21,6 +22,8 @@ export const tabbyTamaraMobileAppUae: BlogPost = {
     "Tamara SDK",
     "Tabby React Native",
     "Tabby vs Tamara",
+    "what are Tabby and Tamara",
+    "reconcile Tabby and Tamara payouts",
   ],
   summary:
     "To add Tabby or Tamara to a mobile app, show their instalment messaging on product, cart and checkout screens, create a checkout session when the customer places the order, open the provider's checkout through its official iOS, Android, Flutter or React Native SDK, then confirm the payment on your server through the provider's API and webhooks before you capture and ship the order.",
@@ -36,6 +39,7 @@ export const tabbyTamaraMobileAppUae: BlogPost = {
     "UAE checkouts can ask for an Emirates ID scan, so the app needs camera access.",
     "Instalment messaging belongs on product, cart and checkout screens, in Arabic and English.",
     "Both providers run a go-live checklist, so plan time for their review.",
+    "Store the provider's payment ID on every order, so payouts can be reconciled by reference.",
   ],
   sections: [
     {
@@ -132,6 +136,20 @@ export const tabbyTamaraMobileAppUae: BlogPost = {
         "The cart kept after a cancellation and cleared only after success.",
         "Full, partial and repeated refunds, plus cancellations, matching on both sides.",
         "The UAE ID verification flow and the widgets working inside the mobile app, not just on the website.",
+      ],
+    },
+    {
+      heading: "How do you reconcile Tabby and Tamara payouts?",
+      paragraphs: [
+        "The provider pays the merchant for the order, net of its fees and on the schedule in the merchant agreement, while the customer repays the provider in instalments. Payouts arrive in settlement batches that cover many orders and net off refunds and cancellations, so a finance team cannot match them to orders by amount alone.",
+        "Reconciliation is far easier when the app's backend is built for it from the start:",
+      ],
+      bullets: [
+        "Store the provider's payment or order ID against every order as soon as the checkout session is created.",
+        "Record each capture, refund and cancellation as its own event, with the amount and the provider's reference.",
+        "Download each provider's settlement report from its merchant dashboard, or its API where one is available, and match every line by reference rather than amount.",
+        "Flag orders that were captured but never settled, or settled but never captured, for someone to review.",
+        "Run the reconciliation in your backend or accounting system, not in the app, so it covers every platform and sales channel.",
       ],
     },
     {

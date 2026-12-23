@@ -31,7 +31,7 @@ export async function generateMetadata(props: PageProps<"/locations/[region]">) 
   });
 }
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 export default async function RegionPage(props: PageProps<"/locations/[region]">) {
   const region = getRegion((await props.params).region);
@@ -49,7 +49,7 @@ export default async function RegionPage(props: PageProps<"/locations/[region]">
         lines={[first, second, <em key="em">{accent}</em>]}
         lede={region.hero.lede}
         meta={region.hero.meta}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/work", label: "See selected work" }}
         lang={region.hreflang}
       />

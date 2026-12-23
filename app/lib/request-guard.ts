@@ -20,6 +20,8 @@ export const RATE_LIMITS = {
   chatBrief: { limit: 3, windowMs: 60 * 60_000 },
   /** New AI app cost estimates (cached repeats are free and not counted); each is a longer model call. */
   estimate: { limit: 4, windowMs: 10 * 60_000 },
+  /** Contact-form and "Start a Project" briefs from one connection. */
+  inquiry: { limit: 5, windowMs: 10 * 60_000 },
 } satisfies Record<string, RateRule>;
 
 export function clientIp(request: Request) {

@@ -15,7 +15,7 @@ export const metadata = buildMetadata({
   path: "/technology",
 });
 
-export const viewport: Viewport = { themeColor: "#09090A", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#FFFFFF", viewportFit: "cover" };
 
 const frameworks = [
   {
@@ -57,7 +57,7 @@ export default function TechnologyPage() {
         lines={["The mobile app", "tech stack behind", <em key="em">apps that keep working.</em>]}
         lede="Swift, Kotlin, Flutter and React Native on the client; typed APIs, PostgreSQL and managed cloud behind them. Chosen for your product's next three years — not for our CV."
         meta={["Native or cross-platform, in writing", "Typed end to end", "CI, tests and phased rollouts"]}
-        cta={{ label: "Start a Project" }}
+        cta={{ label: "Get a free quote" }}
         secondary={{ href: "/process", label: "See our process" }}
       />
       <Technology />

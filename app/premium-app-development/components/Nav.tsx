@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { drawerLinks, email, navLinks } from "../data";
-import { Arr, LogoMark, inquiry } from "./ui";
+import { Arr, LogoMark, WhatsAppButton, inquiry } from "./ui";
 
 /**
  * `current` is the active top-level page. On the homepage it is omitted and
@@ -32,8 +32,9 @@ export function Nav({ current }: { current?: string }) {
             </ul>
           </nav>
           <div className="nav-right">
+            <WhatsAppButton iconOnly small label="WhatsApp Kurchu" />
             <a href="/contact" className="btn btn-primary btn-sm" data-magnetic="" {...inquiry()}>
-              Start a Project <Arr />
+              Get a free quote <Arr />
             </a>
             <button className="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="drawer" aria-label="Open menu">
               <span></span>
@@ -57,8 +58,9 @@ export function Nav({ current }: { current?: string }) {
         </nav>
         <div className="drawer-foot">
           <a href="/contact" className="btn btn-primary" {...inquiry()}>
-            Start a Project <Arr />
+            Get a free quote <Arr />
           </a>
+          <WhatsAppButton label="Chat on WhatsApp" />
           <p>{email} · Replies within one working day</p>
         </div>
       </div>
