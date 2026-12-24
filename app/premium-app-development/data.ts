@@ -367,7 +367,7 @@ export const footerColumns: Array<{ title: string; links: Array<{ href: string; 
   {
     title: "Contact",
     links: [
-      { href: "/contact", label: "Start a project" },
+      { href: "/contact", label: "Get a free quote" },
       { href: `mailto:${email}`, label: email },
       { href: `tel:${siteConfig.contact.phone}`, label: siteConfig.contact.phoneDisplay },
       ...Object.entries(siteConfig.social)

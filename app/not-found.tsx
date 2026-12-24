@@ -62,7 +62,7 @@ export default function NotFound() {
                   Back to home <Arr />
                 </Link>
                 <Link className="btn btn-ghost" href="/contact">
-                  Start a project
+                  Get a free quote
                 </Link>
               </div>
             </div>
